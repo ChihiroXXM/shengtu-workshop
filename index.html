@@ -2609,6 +2609,56 @@ html[data-mobile-shell] .bg-layer{position:fixed;inset:0}
  html[data-mobile-shell] .brand>img{width:26px;height:30px}
  html[data-mobile-shell] .top-act .gbtn,html[data-mobile-shell] #uiPagesBtn,html[data-mobile-shell] #uiMore>summary{padding-inline:6px}
 }
+
+/* Keep startup feedback as a quiet, theme-aware line above the workbench. */
+#atelierStartupStatus {
+ margin: 4px 0 10px;
+ padding-inline: 2px;
+ color: var(--ui-sub, var(--text-2));
+ font-size: calc(13px * var(--ui-font-scale,1));
+ line-height: 1.5;
+}
+#atelierStartupStatus:not([hidden]) {
+ display: flex;
+ align-items: center;
+ gap: 6px 12px;
+ flex-wrap: wrap;
+}
+#atelierStartupStatus span {
+ display: inline-flex;
+ align-items: baseline;
+ gap: 7px;
+}
+#atelierStartupStatus span::before {
+ content: '';
+ display: inline-block;
+ inline-size: 6px;
+ block-size: 6px;
+ align-self: center;
+ flex: 0 0 6px;
+ border-radius: 50%;
+ background: currentColor;
+}
+#atelierStartupStatus button {
+ min-block-size: 44px;
+ padding: 0 6px;
+ border: 0;
+ background: transparent;
+ color: inherit;
+ font: inherit;
+ text-decoration: underline;
+ text-underline-offset: 3px;
+ cursor: pointer;
+}
+#atelierStartupStatus[hidden], #atelierStartupStatus button[hidden] { display: none; }
+.workshop-icon-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.workshop-icon-row img{inline-size:40px;block-size:40px;object-fit:contain;flex:none}
+.workshop-icon-row .gbtn,#workshopFullscreen .gbtn{min-height:44px}
+.workshop-icon-row+.hint{margin-top:6px}
+html[data-mobile-shell]{min-height:100vh;min-height:100dvh}
+html[data-mobile-shell] body{min-height:100vh;min-height:100dvh}
+html[data-mobile-shell]:fullscreen{width:100%;min-height:100%;overflow-y:auto}
+html[data-mobile-shell]:fullscreen #app{min-height:100%}
 </style><script id="mobile-shell-script">/*【代码地图】功能区：全站框架、主题与手机外壳｜管：判断是否真实手机/平板，是则启用手机外壳｜详见 代码地图.md */
 /* Shared mobile shell. Desktop rendering and application data are untouched. */
 (()=>{
@@ -3852,7 +3902,7 @@ html[data-ui-theme=porcelain] #mBox.backup-vault-dialog,html[data-ui-theme=porce
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-3f35f0ee79c2.png">
 <meta name="referrer" content="no-referrer">
-<meta name="atelier-version" content="92388c6a98262a059e4c">
+<meta name="atelier-version" content="2df0aa654c330fc4bcaf">
 </head>
 <body>
 <!-- ===== 图标 ===== -->
@@ -3919,7 +3969,20 @@ html[data-ui-theme=porcelain] #mBox.backup-vault-dialog,html[data-ui-theme=porce
   <div class="rb-pop glass pop-p" id="rbPop"></div>
   <div class="rb-edit glass pop-p" id="rbEdit"></div>
 
-  <div class="ui-page-heading" id="uiHeading"></div><main class="main" id="mainArea">
+  <div id="atelierStartupStatus" role="status" hidden><span>正在读取本机资料…</span><button type="button" hidden onclick="location.reload()">重新加载</button></div><script>
+{
+ const notice = document.getElementById('atelierStartupStatus');
+ setTimeout(() => {
+  if (!notice.dataset.state) notice.hidden = false;
+ }, 600);
+ setTimeout(() => {
+  if (notice.dataset.state) return;
+  notice.hidden = false;
+  notice.querySelector('span').textContent = '仍在读取本机资料…';
+  notice.querySelector('button').hidden = false;
+ }, 8000);
+}
+</script><div class="ui-page-heading" id="uiHeading"></div><main class="main" id="mainArea">
     <!-- ===== 左：怎么画 ===== -->
     <aside class="panel glass" id="pLeft">
       <div class="p-head"><div class="p-title">想画什么<small>Prompt</small></div><span class="p-sp"></span></div>
@@ -10983,7 +11046,7 @@ addEventListener("resize", debounce(() => { if ($("#gd").classList.contains("on"
 async function boot() {
   applyMode();
   await imageStorageLoadHistory();
-  if(!await storageGuardPrepare()){if(imgs[0])viewing={type:"img",id:imgs[0].id};renderView();renderStrip();return;}
+  if(!await storageGuardPrepare()){if(imgs[0])viewing={type:"img",id:imgs[0].id};renderView();renderStrip();workshopStartup("failed");return;}
   await loadRefs(); await loadVibes(); await loadAssist(); await fsLoad();
   if (avEnsure(apis)) saveApis(); if (avEnsure(tapis)) saveTapis();
   if (imgs[0]) viewing = { type: "img", id: imgs[0].id };
@@ -10991,7 +11054,7 @@ async function boot() {
   setAsOpen(LS.get("gw-asopen", false)); setMv(LS.get("gw-mv", "write") === "hist" ? "write" : LS.get("gw-mv", "write"));
   rbPinned=false;renderRbTabs();
   await loadWall();
-  await uiBoot();dispatchEvent(new Event("atelier-care-ready"));
+  await uiBoot();workshopStartup("ready");workshopIconLoad();dispatchEvent(new Event("atelier-care-ready"));
   setTimeout(() => { $("#app").classList.remove("intro"); showCoach(); }, 700);
 }
 window.addEventListener("beforeunload", e => { if (jobs.some(j => j.status === "run")) { e.preventDefault(); e.returnValue = ""; } });
@@ -11644,7 +11707,7 @@ function imageEvidenceError(a,error,sensitive=[]){
 
 /*【代码地图】功能区：全站框架、主题与手机外壳｜管：新界面框架：页面切换、导航、素材库和作者页的卡片、主题应用（uiBoot、uiGo、uiMaterialCard、uiRenderLibrary、uiApplyTheme）｜包装了：asShow、loadWallSampler、openRoleView、drawAeImgs、openArtView、openLib、openArtists、openRoles 等 19 个｜详见 代码地图.md */
 /* 新 UI 只改变入口与排版；生成、助手、Vibe 编码等继续调用原程序。 */
-const UIA=window.ATELIER_ASSETS;
+const UIA=window.ATELIER_ASSETS||{icons:{},glass:{}};
 // Save the original glass artwork before a theme replaces live images.
 const uiOriginalImg={...IMG},uiOriginalAv=[...AV],uiOriginalPlatforms={...PLAT_IMG};
 const uiPaperPlatforms={openai:'16-01',relay:'16-02',relaychat:'16-03',gemini:'16-04',openrouter:'16-05',doubao:'16-06',zhipu:'16-07',silicon:'16-08',siliconflow:'16-08',novelai:'17-01','novelai-third':'17-02',custom:'17-03',deepseek:'17-04'};
@@ -11816,13 +11879,13 @@ function uiApplyTheme(){
   const rgb=hexRgb(accent),bright=(rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722)>155;document.documentElement.style.setProperty('--ui-accent',accent);document.documentElement.style.setProperty('--ui-on-accent',bright?'#24332a':'#fff');
   uiHydrate();if(typeof uiManualRefreshImages==='function')uiManualRefreshImages();const imgKeys={welcome:'03-01',noApi:'03-02',working:'03-03',done:'03-04',err:'03-05',noHist:'03-07',noFind:'03-08',brush:'01-01',assistant:'02-02',qa:'02-03',find:'02-04',guide:'02-05',check:'02-06',folder:'04-06',preset:'05-07',role:'01-08',vibe:'01-07',emArt:'01-06',emPrompt:'01-05',emWrite:'12-02',emDesc:'04-08'};
   const swaps=new Map(),replaceImage=(old,fresh)=>{if(old&&fresh&&old!==fresh)swaps.set(old,fresh);};
-  for(const [key,id]of Object.entries(imgKeys)){const fresh=uiState.theme==='glass'?(uiOriginalImg[key]||UIA.glass[id]):uiIconSrc(id);replaceImage(IMG[key],fresh);IMG[key]=fresh;}
-  for(let i=0;i<AV.length;i++){const fresh=uiState.theme==='glass'?uiOriginalAv[i]:UIA.icons[(i<8?'14-':'15-')+String(i%8+1).padStart(2,'0')];replaceImage(AV[i],fresh);AV[i]=fresh;}
-  for(const key of Object.keys(uiOriginalPlatforms)){const fresh=uiState.theme==='glass'?uiOriginalPlatforms[key]:UIA.icons[uiPaperPlatforms[key]];replaceImage(PLAT_IMG[key],fresh);PLAT_IMG[key]=fresh;}
+  for(const [key,id]of Object.entries(imgKeys)){const fresh=uiState.theme==='glass'?(uiOriginalImg[key]||UIA.glass[id]):uiIconSrc(id)||uiOriginalImg[key];replaceImage(IMG[key],fresh);IMG[key]=fresh;}
+  for(let i=0;i<AV.length;i++){const fresh=uiState.theme==='glass'?uiOriginalAv[i]:(UIA.icons[(i<8?'14-':'15-')+String(i%8+1).padStart(2,'0')]||uiOriginalAv[i]);replaceImage(AV[i],fresh);AV[i]=fresh;}
+  for(const key of Object.keys(uiOriginalPlatforms)){const fresh=uiState.theme==='glass'?uiOriginalPlatforms[key]:(UIA.icons[uiPaperPlatforms[key]]||uiOriginalPlatforms[key]);replaceImage(PLAT_IMG[key],fresh);PLAT_IMG[key]=fresh;}
   PLAT_IMG.siliconflow=PLAT_IMG.silicon;
   $$('img:not([data-ui-icon]):not([data-ui-manual-image])').forEach(im=>{const fresh=swaps.get(im.getAttribute('src'));if(fresh)im.src=fresh;});
 
-  const logo=$('.brand>img');if(logo)logo.src=IMG.brush;const asist=$('#asTabIc');if(asist)asist.src=IMG.assistant;$('#asClose').onclick=()=>setAsOpen(false);
+  workshopIconRefresh();const asist=$('#asTabIc');if(asist)asist.src=IMG.assistant;$('#asClose').onclick=()=>setAsOpen(false);
   if(uiState.theme==='porcelain')$$('.ink-l,.ink-d').forEach(el=>el.classList.remove('ink-l','ink-d'));uiScheduleLayout();
 }
 function uiDecorateTheme(){
@@ -11831,7 +11894,7 @@ function uiDecorateTheme(){
  const el=document.createElement('div');el.id='uiThemeChoices';
  el.innerHTML='<div class="ui-theme-choices">'+[['porcelain','纸瓷画室','纸感、柔和、清爽','15-06'],['glass','液态玻璃','保留原有折射与细调','02-01']].map(([k,n,d,ic])=>'<button data-atelier-action="theme" data-theme="'+k+'" class="'+(k===uiState.theme?'on':'')+'">'+uiIcon(ic,'',k)+'<span>'+n+'</span><small>'+d+'</small></button>').join('')+'</div>';
  $('#themeIn').prepend(el);uiHydrate(el);
- fontDecorateTheme();
+ fontDecorateTheme();workshopIconDecorate(themePanel);
 }
 function uiScheduleLayout(){clearTimeout(uiLayoutTimer);uiLayoutTimer=setTimeout(uiLayout,45);}
 function uiLayout(skipEffects=false){
@@ -13838,7 +13901,7 @@ async function workshopRestorePackage(file){
  if(scope.promptNeg){negLib=LS.get('gw-negs',[]);if(!P.prompt&&data.currentPrompt)P.prompt=data.currentPrompt.prompt||'';if(curApi()&&data.currentPrompt&&!famP(curApi()).neg)famP(curApi()).neg=data.currentPrompt.negative||'';}if(mergedApis){apis=mergedApis.apis;tapis=textPlan.result;if(!curId){curId=mergedApis.idMap[data.cur]||apis[0]?.id||null;LS.set('gw-cur',curId);}if(!tCurId){tCurId=textPlan.map.get(data.tcur)||tapis[0]?.id||null;LS.set('gw-tcur',tCurId);}}if(presetPlan)presets=presetPlan.result;if(data.P&&Object.values(scope).every(Boolean)){const restored=structuredClone(data.P);const remap=o=>{if(!o||typeof o!=='object')return;if(typeof o.art==='string')o.art=plans.art?.map.get(o.art)||o.art;if(typeof o.libraryRoleId==='string')o.libraryRoleId=plans.char?.map.get(o.libraryRoleId)||o.libraryRoleId;if(typeof o.slotRole==='string')o.slotRole=plans.char?.map.get(o.slotRole)||o.slotRole;if(Array.isArray(o.vibes))for(const v of o.vibes)v.id=plans.vibe?.map.get(v.id)||v.id;for(const v of Object.values(o))if(v&&typeof v==='object')remap(v);};remap(restored);if(restoreCurrent)Object.assign(P,{...restored,fam:P.fam,adapterFam:P.adapterFam});mergeImageParameterState(P,restored,mergedApis?.idMap||{});if(restoreCurrent&&curApi())P.apiSwitchCarry={key:imageParameterKey(curApi()),fromId:'backup',toId:curApi().id};}
  if(data.tagGroups&&typeof data.tagGroups==='object')LS.set('gw-tag-groups',MaterialTagsCore.mergeRegistry(LS.get('gw-tag-groups',null),data.tagGroups));
  if(scope.appearance){for(const[k,v]of Object.entries(data.settings||{}))if(remainingSettingsKeys.includes(k)&&!LS.restoreRaw(k,v))throw Error('外观设置未能保存');if(data.tune)Object.assign(tune,data.tune);if(['porcelain','glass'].includes(data.theme))uiState.theme=data.theme;if(typeof data.follow==='boolean')uiState.follow=data.follow;if(data.accent)uiState.accent=data.accent;imageExportKeepHidden=LS.get('gw-export-hide-info',false)===true;fsOpt=Object.assign(fsOpt,LS.get('gw-fsopt',{}));uiCardDensity.value=uiCardSizeValue(LS.get('gw-ui-card-size',35));uiHistorySize=uiCardSizeValue(LS.get('gw-history-card-size',25));uiHistoryViewMode=LS.get('gw-history-layout','masonry')==='uniform'?'uniform':'masonry';uiHistorySyncLayout();uiHistoryLayout();collectionUI=LS.get('gw-collection-ui',{});themePref=['day','night'].includes(LS.raw('gw-theme'))?LS.raw('gw-theme'):'auto';applyMode();applyTune();uiApplyTheme();}
- await backupCareRestoreAux({data,z},auxiliaryPlan);LS.set('gw-p',P);renderApiPill();renderLeft();renderView();renderStrip();uiRefreshPage();uiQuickRefresh();return{legacy:false,added:Object.fromEntries(Object.entries(plans).map(([k,v])=>[k,v.added.length])),images:imageWrites.length};
+ await backupCareRestoreAux({data,z},auxiliaryPlan);if(scope.appearance)await workshopIconLoad();LS.set('gw-p',P);renderApiPill();renderLeft();renderView();renderStrip();uiRefreshPage();uiQuickRefresh();return{legacy:false,added:Object.fromEntries(Object.entries(plans).map(([k,v])=>[k,v.added.length])),images:imageWrites.length};
 }
 const REMAINING_DAILY_FILE='工坊自动备份.zip',REMAINING_TEMP_FILE='.工坊自动备份.tmp.zip';
 let remainingAutoDir=null,remainingAutoBusy=false,remainingEstimateToken=0;
@@ -17909,6 +17972,103 @@ function fontDecorateTheme(){
 }
 fontApply();
 
+/* 图标只替换工作台标志与浏览器标签图标。 */
+const workshopIconKey='atelier-workshop-icon';
+let workshopIconUrl='', workshopIconBusy=false, workshopIconRevision=0;
+
+function workshopIconRefresh(){
+ const brand=document.querySelector('.brand>img');
+ if(brand)brand.src=workshopIconUrl||IMG.brush||uiOriginalImg.brush;
+ const preview=document.querySelector('#workshopIconPreview');
+ if(preview)preview.src=workshopIconUrl||IMG.brush||uiOriginalImg.brush;
+ const reset=document.querySelector('#workshopIconReset');
+ if(reset)reset.disabled=workshopIconBusy||!workshopIconUrl;
+ const pick=document.querySelector('#workshopIconImport');
+ if(pick)pick.disabled=workshopIconBusy;
+}
+function workshopIconUse(blob){
+ workshopIconRevision++;
+ const prior=workshopIconUrl;
+ workshopIconUrl=blob?.type==='image/png'&&blob.size<=2*1024*1024?URL.createObjectURL(blob):'';
+ let favicon=document.querySelector('#workshopCustomFavicon');
+ if(workshopIconUrl){
+  if(!favicon){favicon=document.createElement('link');favicon.id='workshopCustomFavicon';favicon.rel='icon';document.head.append(favicon);}
+  favicon.href=workshopIconUrl;
+ }else favicon?.remove();
+ workshopIconRefresh();
+ if(prior)URL.revokeObjectURL(prior);
+}
+async function workshopIconLoad(){
+ const revision=workshopIconRevision;
+ try{
+  const row=await DB.get('assets',workshopIconKey);
+  const blob=row?.blob;
+  if(workshopIconBusy||revision!==workshopIconRevision)return;
+  if(!(blob instanceof Blob)||blob.size>2*1024*1024){workshopIconUse(null);return;}
+  // ZIP and some directory readers return a File with an empty MIME type.
+  const signature=new Uint8Array(await blob.slice(0,8).arrayBuffer());
+  const valid=[137,80,78,71,13,10,26,10].every((byte,index)=>signature[index]===byte);
+  if(!workshopIconBusy&&revision===workshopIconRevision)workshopIconUse(valid?blob.slice(0,blob.size,'image/png'):null);
+ }catch(error){console.warn('自定义图标暂时无法读取',error);}
+}
+async function workshopIconImage(file){
+ if(file.size>12*1024*1024)throw Error('图标文件请小于 12 MB');
+ const b=new Uint8Array(await file.slice(0,12).arrayBuffer());
+ const type=b[0]===137&&b[1]===80&&b[2]===78&&b[3]===71?'image/png':
+  b[0]===255&&b[1]===216&&b[2]===255?'image/jpeg':
+  String.fromCharCode(...b.slice(0,4))==='RIFF'&&String.fromCharCode(...b.slice(8,12))==='WEBP'?'image/webp':'';
+ if(!type)throw Error('请选择 PNG、JPG 或 WebP 图片');
+ const source=await createImageBitmap(file.slice(0,file.size,type)).catch(()=>{throw Error('这张图无法读取，请换一张图片');});
+ try{
+  const canvas=document.createElement('canvas');
+  const scale=Math.min(1,256/Math.max(source.width,source.height));
+  canvas.width=Math.max(1,Math.round(source.width*scale));
+  canvas.height=Math.max(1,Math.round(source.height*scale));
+  canvas.getContext('2d').drawImage(source,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!blob)throw Error('无法保存这张图标');
+  return blob;
+ }finally{source.close();}
+}
+async function workshopIconChange(file){
+ if(workshopIconBusy)return;
+ workshopIconBusy=true;
+ workshopIconRefresh();
+ try{
+  if(file){
+   const blob=await workshopIconImage(file);
+   await DB.put('assets',{id:workshopIconKey,blob});
+   workshopIconUse(blob);
+  }else{
+   await DB.del('assets',workshopIconKey);
+   workshopIconUse(null);
+  }
+ }catch(error){toast(esc(error.message||'图标保存失败'));}
+ finally{workshopIconBusy=false;workshopIconRefresh();}
+}
+function workshopIconDecorate(themePanel){
+ const section=document.createElement('section');
+ section.className='sec';
+ section.innerHTML='<div class="sec-h">工作台图标</div><div class="workshop-icon-row"><img id="workshopIconPreview" alt="当前图标"><button type="button" class="gbtn" id="workshopIconImport">导入图标</button><button type="button" class="gbtn" id="workshopIconReset">恢复默认</button><input id="workshopIconFile" type="file" accept=".png,.jpg,.jpeg,.webp" hidden></div><p class="hint">支持 PNG、JPG、WebP。更换工作台左上角和浏览器标签图标。</p>';
+ themePanel.querySelector('#uiThemeChoices').after(section);
+ const input=section.querySelector('input');
+ section.querySelector('#workshopIconImport').onclick=()=>input.click();
+ section.querySelector('#workshopIconReset').onclick=()=>workshopIconChange(null);
+ input.onchange=()=>{const file=input.files[0];input.value='';if(file)workshopIconChange(file);};
+ workshopIconRefresh();
+}
+
+function workshopStartup(status){
+ const panel=document.querySelector('#atelierStartupStatus');
+ if(!panel)return;
+ panel.dataset.state=status;
+ panel.hidden=status==='ready';
+ if(status==='failed'){
+  panel.querySelector('span').textContent='工作台未能打开，原资料仍保留。';
+  panel.querySelector('button').hidden=false;
+ }
+}
+
 /*【代码地图】功能区：可靠使用与对比｜管：storage-guard.js｜详见 代码地图.md */
 /* Storage protection UI is contextual; it does not replace data, reset libraries or refresh automatically. */
 const storageGuardState={checkpoint:null,timer:0,queue:Promise.resolve(),checking:false,pending:new Set(),failed:new Set()};
@@ -18178,17 +18338,17 @@ async function backupCareUnpackValue(value,z,index){
 async function backupCareCollectRecords(complete=true){
  await DB.open();const prefixes=complete?['atelier-draft:','atelier-trash:','atelier-ui-font:']:['atelier-ui-font:'];const rows=[];
  for(const prefix of prefixes){const part=await DB.tx('assets','readonly',store=>{const list=[],request=store.openCursor(IDBKeyRange.bound(prefix,prefix+'\uffff'));request.onsuccess=()=>{const c=request.result;if(c){list.push(c.value);c.continue();}};return {get result(){return list;}};});rows.push(...part);}
- for(const id of (complete?['wallpaper','refs','assist','atelier-ui-fonts']:['atelier-ui-fonts'])){const row=await DB.get('assets',id);if(row)rows.push(row);}return rows;
+ for(const id of (complete?['wallpaper','refs','assist','atelier-ui-fonts','atelier-workshop-icon']:['atelier-ui-fonts','atelier-workshop-icon'])){const row=await DB.get('assets',id);if(row)rows.push(row);}return rows;
 }
 async function backupCareExtendPack(pack,options={}){
  const complete=Object.values(pack.data.scope).every(Boolean);if(!complete&&!pack.data.scope.appearance)return pack;await storageGuardCheckpoint();
- const records=(await backupCareCollectRecords(complete)).filter(row=>complete||row.id==='atelier-ui-fonts'||row.id.startsWith('atelier-ui-font:'));pack.data.auxiliary={version:1,records:[],settings:{}};
+ const records=(await backupCareCollectRecords(complete)).filter(row=>complete||row.id==='atelier-ui-fonts'||row.id==='atelier-workshop-icon'||row.id.startsWith('atelier-ui-font:'));pack.data.auxiliary={version:1,records:[],settings:{}};
  for(const row of records)pack.data.auxiliary.records.push(await backupCarePackValue(row,pack.files,pack.data.files,row.id,options.estimate===true));
  for(const[key,raw]of Object.entries(LS.snapshot()))if(backupCareSettingsKeys.includes(key)&&(complete||['gw-ui-font','gw-ui-font-size'].includes(key)))pack.data.auxiliary.settings[key]=raw;
  const manifest=pack.files.find(f=>f.name==='生图工坊备份.json');manifest.blob=new Blob([JSON.stringify(pack.data)],{type:'application/json'});delete manifest.sha256;delete manifest.crc32;pack.bytes=22+pack.files.reduce((n,f)=>n+f.blob.size+76+new TextEncoder().encode(f.name).length*2,0);const stable={...pack.data};delete stable.at;pack.digest=options.estimate?'':await remainingHash(remainingStable(stable));return pack;
 };
 async function backupCarePrepare(checked){let plan=[];
- if(checked.data.auxiliary){const a=checked.data.auxiliary;if(a.version!==1||!Array.isArray(a.records)||a.records.length>50000)throw Error('辅助资料清单不正确');const index=new Map(checked.data.files.map(f=>[f.name,f]));for(const raw of a.records){const row=await backupCareUnpackValue(raw,checked.z,index);if(!row||typeof row.id!=='string'||!(['wallpaper','refs','assist','atelier-ui-fonts'].includes(row.id)||row.id.startsWith('atelier-draft:')||row.id.startsWith('atelier-trash:')||row.id.startsWith('atelier-ui-font:')))throw Error('辅助资料类型无效');plan.push(row);}}
+ if(checked.data.auxiliary){const a=checked.data.auxiliary;if(a.version!==1||!Array.isArray(a.records)||a.records.length>50000)throw Error('辅助资料清单不正确');const index=new Map(checked.data.files.map(f=>[f.name,f]));for(const raw of a.records){const row=await backupCareUnpackValue(raw,checked.z,index);if(!row||typeof row.id!=='string'||!(['wallpaper','refs','assist','atelier-ui-fonts','atelier-workshop-icon'].includes(row.id)||row.id.startsWith('atelier-draft:')||row.id.startsWith('atelier-trash:')||row.id.startsWith('atelier-ui-font:')))throw Error('辅助资料类型无效');plan.push(row);}}
 for(const [key,raw]of Object.entries(checked.data.auxiliary?.settings||{})){if(!backupCareSettingsKeys.includes(key)||typeof raw!=='string')continue;try{JSON.parse(raw);}catch{throw Error('辅助设置格式无效：'+key);}}return plan;}
 async function backupCareRestoreAux(checked,plan){ const settings=checked.data.auxiliary?.settings||{};for(const [key,raw]of Object.entries(settings)){if(!backupCareSettingsKeys.includes(key)||typeof raw!=='string'||LS.raw(key)!==null)continue;let value;try{value=JSON.parse(raw);}catch{throw Error('辅助设置格式无效：'+key);}if(!LS.set(key,value))throw Error('辅助设置尚未恢复：'+key);}
  if(plan.length){await DB.tx('assets','readwrite',store=>{for(const row of plan){const r=store.get(row.id);r.onsuccess=()=>{if(!r.result)store.put(row);else if(row.id==='atelier-ui-fonts'){const fonts=[...(r.result.fonts||[])],ids=new Set(fonts.map(f=>f.id));for(const f of row.fonts||[])if(!ids.has(f.id)){fonts.push(f);ids.add(f.id);}store.put({...r.result,fonts});}else if(row.id.startsWith('atelier-trash:')||row.id.startsWith('atelier-draft:'))store.put({...row,id:row.id+':imported-'+uid()});};}});await loadRefs();await loadAssist();await loadWall();fontLibraryTask=null;await fontLoadLibrary();await fontApply();}
@@ -18395,7 +18555,7 @@ function backupVaultDataSubset(data,scope){
  if(!d.scope.watermark)for(const k of Object.keys(d))if(/^watermark/.test(k))delete d[k];
  if(!Object.values(d.scope).every(Boolean))delete d.P;
  if(!Object.values(d.scope).every(Boolean)&&!d.scope.appearance)delete d.auxiliary;
- else if(d.auxiliary&&!Object.values(d.scope).every(Boolean)){d.auxiliary.records=d.auxiliary.records.filter(r=>r.id==='atelier-ui-fonts'||r.id?.startsWith('atelier-ui-font:'));d.auxiliary.settings=Object.fromEntries(Object.entries(d.auxiliary.settings||{}).filter(([k])=>['gw-ui-font','gw-ui-font-size'].includes(k)));}
+ else if(d.auxiliary&&!Object.values(d.scope).every(Boolean)){d.auxiliary.records=d.auxiliary.records.filter(r=>r.id==='atelier-ui-fonts'||r.id==='atelier-workshop-icon'||r.id?.startsWith('atelier-ui-font:'));d.auxiliary.settings=Object.fromEntries(Object.entries(d.auxiliary.settings||{}).filter(([k])=>['gw-ui-font','gw-ui-font-size'].includes(k)));}
  const names=new Set(),known=new Set(d.files.map(f=>f.name));function visit(v){if(typeof v==='string'){if(known.has(v))names.add(v);}else if(Array.isArray(v))v.forEach(visit);else if(v&&typeof v==='object')for(const[k,x]of Object.entries(v))if(k!=='files')visit(x);}visit(d);d.files=d.files.filter(f=>names.has(f.name));return {data:d,names};
 }
 async function backupVaultZipPeek(blob){
@@ -18476,7 +18636,7 @@ backupVaultTrack();
 /* BACKUP_VAULT_APP_END */
 
 atelierCareReady();
-boot();
+boot().catch(error=>{console.error(error);workshopStartup("failed");});
 
 /* =====================================================================
    ===== 9. 液态玻璃胶囊：所有「几选一」共用一颗会流动的玻璃滑块
@@ -18750,6 +18910,6 @@ boot();
 })();
 
 </script>
-<script src="pwa-install.js?v=92388c6a98262a059e4c" defer></script><script src="pwa-update.js?v=92388c6a98262a059e4c" defer></script>
+<script src="pwa-install.js?v=2df0aa654c330fc4bcaf" defer></script><script src="pwa-update.js?v=2df0aa654c330fc4bcaf" defer></script>
 </body>
 </html>

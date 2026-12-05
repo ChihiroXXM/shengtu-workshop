@@ -11,6 +11,22 @@
   const label=document.querySelector('#webInstallLabel');if(label)label.textContent=standalone()?'已安装到桌面':'安装到桌面';
   const action=document.querySelector('#webInstallAction');if(action)action.hidden=!installEvent||standalone();
  }
+ function mountFullscreen(){
+  if(!document.documentElement.hasAttribute('data-mobile-shell')||!document.fullscreenEnabled||!document.documentElement.requestFullscreen||standalone())return;
+  const menu=document.querySelector('#uiMoreMenu');if(!menu||document.querySelector('#workshopFullscreen'))return;
+  const button=document.createElement('button');button.id='workshopFullscreen';button.type='button';button.className='gbtn uq-menu-item';
+  const refresh=()=>{button.textContent=document.fullscreenElement?'退出全屏':'网页全屏';};
+  refresh();document.addEventListener('fullscreenchange',refresh);
+  button.onclick=async event=>{
+   event.stopPropagation();
+   try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+    document.querySelector('#uiMore')?.removeAttribute('open');
+   }catch{toast('当前窗口无法全屏，请在 Chrome 中打开网页后重试');}
+  };
+  menu.prepend(button);
+ }
  function openInstall(){
   document.querySelector('#uiMore')?.removeAttribute('open');
   let text;
@@ -33,7 +49,7 @@
  function mount(){
   const menu=document.querySelector('#uiMoreMenu');if(!menu||document.querySelector('#webInstallEntry'))return;
   const button=document.createElement('button');button.id='webInstallEntry';button.type='button';button.className='gbtn uq-menu-item';
-  button.innerHTML=uiIcon('09-08')+'<span id="webInstallLabel">安装到桌面</span>';button.onclick=event=>{event.preventDefault();event.stopPropagation();openInstall();};button.addEventListener('pointerdown',event=>event.stopPropagation());menu.prepend(button);sync();
+  button.innerHTML=uiIcon('09-08')+'<span id="webInstallLabel">安装到桌面</span>';button.onclick=event=>{event.preventDefault();event.stopPropagation();openInstall();};button.addEventListener('pointerdown',event=>event.stopPropagation());menu.prepend(button);mountFullscreen();sync();
  }
  addEventListener('beforeinstallprompt',event=>{event.preventDefault();installEvent=event;mount();sync();});
  addEventListener('appinstalled',()=>{installEvent=null;sync();});
