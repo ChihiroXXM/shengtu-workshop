@@ -2335,6 +2335,1121 @@ html[data-ui-theme=porcelain] .artist-saved-toast{background:var(--ui-surface);b
 /* 回收图片与历史图片采用同样的原比例卡片，封面只在可见时读取。 */
 #mBox.recycle-dialog{width:min(1180px,calc(100vw - 40px));max-width:none;max-height:calc(100dvh - 40px);overflow:hidden}#mBox.recycle-dialog>.m-body{padding:18px 24px;overflow:auto;min-height:0}.recycle-intro{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:16px}.recycle-intro .hint{margin:0;font-size:calc(13px * var(--ui-font-scale,1));line-height:1.7}.recycle-intro>span{flex:none;font-size:calc(12px * var(--ui-font-scale,1));color:var(--text-2)}.care-recycle-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}.recycle-card{display:block;width:100%;margin:0;border-radius:12px;overflow:hidden;background:var(--inner);border:1px solid var(--border)}.recycle-picture{display:block;width:100%;padding:0;border:0;background:var(--field);cursor:zoom-in;color:var(--text-2);min-height:80px}.recycle-picture img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain}.recycle-picture img:not([src]){min-height:120px}.recycle-no-cover{display:flex;align-items:center;justify-content:center;min-height:120px;font-size:calc(13px * var(--ui-font-scale,1))}.recycle-no-cover[hidden]{display:none}.recycle-card-info{padding:10px 12px 12px;min-width:0}.recycle-card-info strong,.recycle-card-info small{display:block;overflow-wrap:anywhere;line-height:1.5}.recycle-card-info strong{font-size:calc(14px * var(--ui-font-scale,1));font-weight:500}.recycle-card-info small{font-size:calc(12px * var(--ui-font-scale,1));color:var(--text-2);margin-top:4px}.recycle-card-info .gbtn{width:100%;margin-top:10px;min-height:44px;height:auto;font-size:calc(13px * var(--ui-font-scale,1));white-space:normal}#careRecycleMore{min-height:44px;margin:8px auto;display:block}#careRecycleMore[hidden]{display:none}.care-recycle-preview{padding:16px;position:fixed;inset:0;margin:auto;width:fit-content;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);background:var(--modal);color:var(--text);border:1px solid var(--border);border-radius:14px;overflow:auto}.care-recycle-preview::backdrop{background:#0009;backdrop-filter:blur(4px)}.care-recycle-preview>div{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}.care-recycle-preview strong{font-size:calc(15px * var(--ui-font-scale,1))}.care-recycle-preview .gbtn{min-height:44px;flex:none}.care-recycle-preview>img{display:block;max-width:100%;max-height:calc(100dvh - 130px);width:auto;height:auto;object-fit:contain}
 @media(max-width:1000px){.care-recycle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){#mBox.recycle-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}#mBox.recycle-dialog>.m-body{padding:14px}.care-recycle-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.recycle-card{margin:0}.recycle-card-info{padding:8px}.recycle-card-info strong{font-size:calc(13px * var(--ui-font-scale,1))}.recycle-intro{align-items:flex-start;gap:10px}.care-recycle-preview{padding:12px}.care-recycle-preview>div{gap:8px}.care-recycle-preview strong{font-size:calc(14px * var(--ui-font-scale,1))}}
+
+/* The startup message stays outside the workbench's layout and clear of the brand. */
+.top #atelierStartupStatus {
+ position: fixed;
+ inset-block: auto max(12px, env(safe-area-inset-bottom, 0px));
+ inset-inline: 0;
+ z-index: 160;
+ width: max-content;
+ max-width: calc(100vw - 24px);
+ margin: 0 auto;
+ padding: 5px 8px 5px 12px;
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ background: var(--modal);
+ color: var(--text-2);
+}
+.top #atelierStartupStatus:not([hidden]) {
+ display: flex;
+ justify-content: center;
+ gap: 4px 8px;
+}
+.top #atelierStartupStatus > span { display: inline-flex; }
+.top #atelierStartupStatus button.gbtn {
+ min-block-size: 34px;
+ text-decoration: none;
+ white-space: nowrap;
+ color: var(--text);
+}
+#atelierStartupStatus button[hidden] { display: none !important; }
+
+#modal #mBox.material-editor-box { width: min(900px, 100%); max-width: 900px; }
+.material-editor-box > .m-body {
+ padding-block: 6px 9px;
+ overscroll-behavior: contain;
+}
+.material-editor-grid {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr);
+ grid-auto-rows: min-content;
+ align-items: start;
+ gap: 10px;
+}
+@media(min-width: 641px) {
+ .material-editor-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 20px;
+ }
+ .material-editor-grid { grid-template-areas:
+  "name author"
+  "text text"
+  "negative negative"
+  "tags note"
+  "preview preview";
+ }
+ .material-editor-grid:has([data-editor-area="hair"]) { grid-template-areas:
+  "name author"
+  "text text"
+  "negative negative"
+  "tags note"
+  "preview preview"
+  "hair hair";
+ }
+ [data-material-editor-kind="prompt"] .material-editor-grid { grid-template-areas:
+  "name author"
+  "text text"
+  "negative negative"
+  "tags note"
+  "preview preview"
+  "category category"
+  "attachment attachment";
+ }
+ [data-material-editor-kind="vibe"] .material-editor-grid { grid-template-areas: "name author" "tags tags" "preview preview" "detail detail"; }
+}
+.material-editor-grid > * { min-width: 0; margin: 0; }
+.material-editor-grid > [data-editor-area="name"] { grid-area: name; }
+.material-editor-grid > [data-editor-area="author"] { grid-area: author; }
+.material-editor-grid > [data-editor-area="text"] { grid-area: text; }
+.material-editor-grid > [data-editor-area="negative"] { grid-area: negative; }
+.material-editor-grid > [data-editor-area="tags"] { grid-area: tags; }
+.material-editor-grid > [data-editor-area="note"] { grid-area: note; }
+.material-editor-grid > [data-editor-area="preview"] { grid-area: preview; }
+.material-editor-grid > [data-editor-area="hair"] { grid-area: hair; }
+.material-editor-grid > [data-editor-area="category"] { grid-area: category; }
+.material-editor-grid > [data-editor-area="attachment"] { grid-area: attachment; }
+.material-editor-grid > [data-editor-area="detail"] { grid-area: detail; }
+.material-editor-field, .material-editor-grid .ui-choice-label {
+ display: grid;
+ align-content: start;
+ gap: 5px;
+ min-width: 0;
+ margin: 0;
+ font-size: inherit;
+}
+.material-editor-field > label, .material-editor-field > span, .material-editor-field-head > :is(label,span:first-child) {
+ color: var(--text-2);
+}
+.material-editor-field-head {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 4px 8px;
+ min-width: 0;
+}
+.material-editor-field-head > :is(label,span:first-child) { margin-inline-end: auto; }
+.material-editor-field-head .gbtn, .material-editor-field-head .mini {
+ min-height: 30px;
+ max-width: 100%;
+ white-space: normal;
+}
+.material-editor-grid :is(input.field, textarea.field, .gsel) {
+ width: 100%;
+ min-width: 0;
+ margin: 0;
+ box-sizing: border-box;
+}
+.material-editor-grid :is(input.field, .gsel) { min-height: 40px; }
+.material-editor-tools {
+ display: flex;
+ justify-content: flex-start;
+ align-items: stretch;
+ flex-wrap: nowrap;
+ gap: 6px;
+ min-width: 0;
+}
+.material-editor-tools > .gbtn {
+ flex: none;
+ align-self: stretch;
+ justify-content: center;
+ appearance: none;
+ transform: none;
+ white-space: nowrap;
+ min-height: 34px;
+}
+.material-editor-tools > #reAiSay:empty { display: none; }
+.material-editor-grid textarea.field { resize: vertical; }
+.material-editor-grid :is(#aeOrigBox, #aeFixBox, #aeFromBox):empty { display: none; }
+.material-editor-grid [data-editor-area="detail"]:empty { display: none; }
+.material-editor-box .art-imgs {
+ grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+ align-items: start;
+ gap: 5px;
+ margin: 0;
+}
+.material-editor-box .art-imgs .ref { min-width: 0; }
+.material-editor-box .art-imgs .ref-add.gbtn {
+ display: inline-flex;
+ flex-direction: row;
+ width: auto;
+ height: auto;
+ min-height: 36px;
+ align-self: start;
+ justify-self: start;
+ white-space: nowrap;
+}
+.material-editor-box .art-imgs:not(:has(.ref)) { display: flex; }
+.material-editor-box .art-imgs:has(.ref) .ref-add { grid-column: 1 / -1; }
+.material-editor-box #pcEditorGallery .hint { display: none; }
+.material-editor-box #pcEditorGallery .sec-h { margin: 0 0 5px; }
+.material-editor-box #pcEditorGallery .btns { margin-top: 5px !important; }
+.material-editor-box .ui-gallery:has(.material-editor-add-preview) {
+ min-height: 0;
+ margin: 0;
+ background: none;
+}
+.material-editor-box .m-foot { align-items: center; padding-block-start: 6px; }
+.m-foot .atelier-draft-bar {
+ min-width: 0;
+ margin: 0;
+ padding: 0;
+ border: 0;
+ gap: 5px;
+ font-size: inherit;
+ color: var(--text-2);
+}
+.m-foot .atelier-draft-bar[hidden], .m-foot .atelier-draft-bar button[hidden] { display: none !important; }
+.m-foot .atelier-draft-bar [role="status"] { font-size: calc(12px * var(--ui-font-scale, 1)); }
+@media(max-width: 640px) {
+ .material-editor-box .material-editor-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+ }
+ .material-editor-box .material-editor-grid > * { grid-area: auto; grid-column: 1; }
+ .material-editor-box > .m-body { padding-block: 4px 12px; }
+ #modal #mBox.material-editor-box .m-title {
+  font-size: calc(18px * var(--ui-font-scale, 1));
+  line-height: 1.3;
+ }
+ #modal #mBox.material-editor-box :is(.material-editor-field, .ui-choice-label) {
+  font-size: calc(13px * var(--ui-font-scale, 1));
+ }
+ #modal #mBox.material-editor-box .material-editor-grid :is(input.field, textarea.field, select.field, .gsel) {
+  font-size: calc(14px * var(--ui-font-scale, 1)) !important;
+  line-height: 1.45;
+ }
+ @supports (-webkit-touch-callout: none) {
+  #modal #mBox.material-editor-box .material-editor-grid :is(input.field, textarea.field):focus {
+   font-size: max(16px, calc(14px * var(--ui-font-scale, 1))) !important;
+  }
+ }
+ .material-editor-field-head .gbtn, .material-editor-field-head .mini { min-height: 36px; }
+ .material-editor-box .material-editor-grid :is(input.field, .gsel) { min-height: 42px; }
+ .material-editor-tools > .gbtn {
+  min-height: 40px;
+  padding-inline: 7px;
+ }
+ .material-editor-tools > .gbtn .i { flex-shrink: 0; }
+ .material-editor-box .nl-fast > .nl-favorites {
+  flex: 1 0 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  padding-block-end: 4px;
+ }
+ .material-editor-box .nl-favorites > * { flex: none; }
+ .m-foot .atelier-draft-bar:not([hidden]) { flex-basis: 100%; }
+}
+
+@media(max-width: 350px) {
+ .material-editor-tools > .gbtn {
+  padding-inline: 5px;
+  gap: 3px;
+ }
+}
+
+.material-editor-box [data-editor-area="preview"] .ui-gallery-pictures { max-height: 110px; overflow: auto; }
+.material-editor-box [data-editor-area="preview"] .ui-gallery-picture { max-height: 100px; }
+.material-editor-box .art-imgs .ref { width: min(100%, 106px); }
+.material-title-button {
+ appearance: none;
+ border: 0;
+ padding: 0;
+ background: transparent;
+ color: inherit;
+ font: inherit;
+ text-align: inherit;
+ cursor: pointer;
+ overflow-wrap: anywhere;
+}
+.material-title-button:hover { text-decoration: underline; }
+
+.material-editor-grid #uiDraftOptions {
+ display: flex;
+ gap: 6px 10px;
+ flex-wrap: wrap;
+ margin: 0;
+}
+.material-editor-grid #uiDraftOptions label { display: inline-flex; align-items: center; gap: 4px; }
+.material-editor-grid #uiDraftOptions .gsel { width: auto; min-height: 32px; }
+.material-editor-grid .nl-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.material-editor-grid .neg-lib { margin: 4px 0 0; }
+@media(min-width: 641px) {
+ [data-material-editor-kind="art"] .nl-actions > .gbtn { min-height: 36px; transform: none; }
+ [data-material-editor-kind="art"] .neg-lib { padding-block-start: 5px; }
+}
+
+/* Bound the two editors independently. Extra images scroll inside the reference area. */
+#modal #mBox[data-material-editor-kind="art"] {
+ --material-editor-font: calc(13px * var(--ui-font-scale, 1));
+}
+#modal #mBox[data-material-editor-kind="art"] .m-title {
+ font-size: calc(18px * var(--ui-font-scale, 1));
+ line-height: 1.3;
+}
+#modal #mBox[data-material-editor-kind="art"] :is(.material-editor-field, .ui-choice-label, .m-foot, .material-editor-source) {
+ font-size: var(--material-editor-font);
+}
+#modal #mBox[data-material-editor-kind="art"] :is(.field, .gsel, .gsel button, select, #uiDraftOptions label, #uiDraftSource .seg-btn, .nl-h, .nl-empty, .gbtn, .mini) {
+ font-size: var(--material-editor-font) !important;
+}
+#modal #mBox[data-material-editor-kind="art"] textarea.field {
+ line-height: 1.45;
+}
+#modal #mBox[data-material-editor-kind="art"] #aeNeg {
+ flex: none;
+ block-size: clamp(76px, 14vh, 112px);
+ min-block-size: 0;
+}
+#modal #mBox[data-material-editor-kind="art"] #uiDraftOptions {
+ padding-block: 0;
+ border-block-end: 0;
+}
+#modal #mBox[data-material-editor-kind="art"] #uiDraftOptions > label {
+ flex: 0 1 auto;
+}
+#modal #mBox[data-material-editor-kind="art"] #uiDraftOptions select {
+ padding-inline: 7px 23px;
+ background-position: right 7px center;
+}
+#modal #mBox[data-material-editor-kind="art"] .material-editor-source {
+ display: inline-flex;
+ flex-wrap: wrap;
+ gap: 4px 6px;
+ align-items: center;
+ color: var(--text-2);
+}
+#modal #mBox[data-material-editor-kind="art"] #uiDraftSource {
+ display: inline-flex;
+ flex-wrap: nowrap;
+}
+#modal #mBox[data-material-editor-kind="art"] #uiDraftSource .seg-btn {
+ min-height: 28px;
+ padding: 2px 7px;
+}
+#modal #mBox.material-editor-box #aeImgs:has(.ref) {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+ align-items: start;
+ gap: 6px;
+ grid-auto-rows: max-content;
+ max-block-size: 174px;
+ overflow-y: auto;
+ scrollbar-gutter: stable;
+ overscroll-behavior: contain;
+}
+#modal #mBox.material-editor-box #aeImgs .ref {
+ width: 100%;
+ max-width: 124px;
+ display: flex;
+ flex-direction: column;
+ height: auto;
+ min-height: max-content;
+ overflow: hidden;
+}
+#modal #mBox.material-editor-box #aeImgs .ref img {
+ block-size: 94px;
+ object-fit: contain;
+ object-position: center;
+ flex: none;
+}
+#modal #mBox.material-editor-box #aeImgs .ref > select.ui-draft-source {
+ width: auto;
+ inline-size: 84px;
+ max-inline-size: calc(100% - 8px);
+ margin: 4px auto 0;
+ min-height: 30px;
+ padding: 3px 19px 3px 6px !important;
+ background-position: right 6px center;
+ font-size: calc(11px * var(--ui-font-scale, 1)) !important;
+}
+#modal #mBox.material-editor-box #aeImgs .ref .ui-draft-replace {
+ margin: 2px auto 0;
+ min-height: 26px;
+ padding-block: 2px;
+}
+#modal #mBox[data-material-editor-kind="art"] .material-editor-reference-actions > .gbtn {
+ min-height: 36px;
+ transform: none;
+}
+@media(max-width: 640px) {
+ #modal #mBox[data-material-editor-kind="art"] {
+  --material-editor-font: calc(14px * var(--ui-font-scale, 1));
+ }
+ #modal #mBox[data-material-editor-kind="art"] #uiDraftSource .seg-btn {
+  min-height: 34px;
+ }
+ #modal #mBox.material-editor-box #aeImgs .ref > select.ui-draft-source {
+  inline-size: 90px;
+  min-height: 36px;
+  font-size: calc(12px * var(--ui-font-scale, 1)) !important;
+ }
+ #modal #mBox.material-editor-box #aeImgs .ref .ui-draft-replace {
+  min-height: 34px;
+ }
+ @supports (-webkit-touch-callout: none) {
+  #modal #mBox[data-material-editor-kind="art"] .material-editor-grid :is(input.field, textarea.field):focus {
+   font-size: max(calc(16px * var(--ui-font-scale,1)), var(--material-editor-font)) !important;
+  }
+ }
+}
+
+/* ===== EDITOR-REDESIGN 2026-12-06：四种素材编辑弹窗统一的对齐、字号与间距 =====
+   字号 4 档：标题 18 / 字段名与输入 13 / 说明 12 / 角标 11（手机输入 16）。
+   间距 5 档：4 / 8 / 12 / 16 / 24。左右边距桌面 24、手机 16。 */
+#modal #mBox.material-editor-box {
+ --me-pad: 24px;
+ --me-title: calc(18px * var(--ui-font-scale, 1));
+ --me-label: calc(13px * var(--ui-font-scale, 1));
+ --me-input: calc(13px * var(--ui-font-scale, 1));
+ --me-small: calc(12px * var(--ui-font-scale, 1));
+ --me-tiny: calc(11px * var(--ui-font-scale, 1));
+ --me-line: color-mix(in srgb, var(--border, #d8d4cc) 75%, transparent);
+ --me-thumb: 132px;
+ width: min(880px, 100%);
+ max-width: 880px;
+}
+#modal #mBox.material-editor-box > .m-head { padding: 20px var(--me-pad) 12px; }
+#modal #mBox.material-editor-box > .m-body { padding: 4px var(--me-pad) 20px; }
+#modal #mBox.material-editor-box > .m-foot {
+ padding: 12px var(--me-pad) 16px;
+ gap: 8px;
+ border-top: 1px solid var(--me-line);
+}
+#modal #mBox.material-editor-box .m-title {
+ font-size: var(--me-title) !important;
+ line-height: 1.3;
+ letter-spacing: .02em;
+}
+#modal #mBox.material-editor-box .m-foot .gbtn { min-height: 34px; font-size: var(--me-label) !important; }
+
+/* 网格：两列等宽，行距 16 */
+#modal #mBox.material-editor-box .material-editor-grid { gap: 16px; align-items: start; }
+@media (min-width: 641px) {
+ #modal #mBox.material-editor-box[data-material-editor-kind="prompt"] .material-editor-grid {
+  grid-template-areas:
+   "name author" "text text" "negative negative" "tags note"
+   "category category" "preview preview" "attachment attachment";
+ }
+}
+
+/* 字段：名字在上、输入框在下，间隔 6 */
+#modal #mBox.material-editor-box :is(.material-editor-field, .material-editor-grid > .ui-choice-label, .pc-editor-fields > .ui-choice-label) {
+ display: grid;
+ align-content: start;
+ gap: 6px;
+ font-size: var(--me-label) !important;
+ line-height: 1.4;
+ color: var(--text-2);
+}
+#modal #mBox.material-editor-box :is(.material-editor-field > label, .material-editor-field > span, .material-editor-field-head > label, .material-editor-field-head > span, .prompt-gallery-inline > .sec-h, .ui-hair-head b) {
+ margin: 0;
+ font-size: var(--me-label) !important;
+ font-weight: 500;
+ line-height: 1.4;
+ color: var(--text-2);
+ letter-spacing: 0;
+}
+#modal #mBox.material-editor-box .material-editor-field > .ui-choice-label { gap: 6px; font-size: var(--me-label) !important; }
+#modal #mBox.material-editor-box .material-editor-field-head { min-height: 28px; gap: 8px; }
+#modal #mBox.material-editor-box .material-editor-field-head > :is(label, span):first-child { margin-inline-end: auto; }
+
+/* 输入框：同高、同字号、同内边距 */
+#modal #mBox.material-editor-box .material-editor-grid :is(input.field, select.field, textarea.field) {
+ margin: 0;
+ font-size: var(--me-input) !important;
+ line-height: 1.5;
+ padding: 7px 12px;
+ color: var(--text);
+}
+#modal #mBox.material-editor-box .material-editor-grid :is(input.field, select.field) { min-height: 36px; height: 36px; }
+#modal #mBox.material-editor-box .material-editor-grid select.field { padding-inline-end: 30px; }
+#modal #mBox.material-editor-box .material-editor-grid textarea.field { min-height: 72px; height: auto; resize: vertical; }
+#modal #mBox.material-editor-box :is(#uiPromptText, #aeTags, #rePrompt) { min-height: 104px; block-size: auto; }
+#modal #mBox.material-editor-box :is(#uiPromptNeg, #aeNeg, #reNeg) { min-height: 72px; block-size: auto; }
+#modal #mBox.material-editor-box :is(#uiPromptNote) { min-height: 36px; height: 36px; resize: none; }
+
+/* 输入框下方的工具按钮：小、靠左、与输入框左边对齐 */
+#modal #mBox.material-editor-box .material-editor-tools { gap: 8px; margin: 2px 0 0; }
+#modal #mBox.material-editor-box .material-editor-grid .gbtn.sm {
+ min-height: 28px;
+ padding: 0 10px;
+ font-size: var(--me-small) !important;
+ transform: none;
+}
+
+/* 分区：参考图、分类、发型之前加一条细线，拉开 24 */
+#modal #mBox.material-editor-box :is([data-editor-area="preview"], [data-editor-area="category"], [data-editor-area="hair"]) {
+ padding-top: 16px;
+ margin-top: 8px;
+ border-top: 1px solid var(--me-line);
+}
+
+/* 提示词四项分类：桌面一行四个 */
+#modal #mBox.material-editor-box .pc-editor-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 640px) { #modal #mBox.material-editor-box .pc-editor-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+
+/* ---------- 负面区：上面一行“常用负面 + 文字按钮”，下面一排扁平标签 ---------- */
+#modal #mBox.material-editor-box .neg-lib { margin: 2px 0 0; padding: 0; border: 0; background: none; }
+#modal #mBox.material-editor-box .nl-fast {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) auto;
+ grid-template-areas: "h actions" "fav fav";
+ align-items: center;
+ gap: 6px 12px;
+}
+#modal #mBox.material-editor-box .nl-h { grid-area: h; font-size: var(--me-small) !important; color: var(--text-3, var(--text-2)); }
+#modal #mBox.material-editor-box .nl-favorites { grid-area: fav; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; margin: 0; }
+#modal #mBox.material-editor-box .nl-actions { grid-area: actions; display: flex; gap: 2px; margin: 0; }
+#modal #mBox.material-editor-box .nl-actions > .gbtn {
+ min-height: 24px;
+ padding: 0 6px;
+ border: 0 !important;
+ background: none !important;
+ box-shadow: none !important;
+ transform: none !important;
+ font-size: var(--me-small) !important;
+ font-weight: 500;
+ color: var(--text-2) !important;
+}
+#modal #mBox.material-editor-box .nl-actions > .gbtn::before,
+#modal #mBox.material-editor-box .nl-actions > .gbtn::after { display: none !important; }
+#modal #mBox.material-editor-box .nl-actions > .gbtn:hover { color: var(--text) !important; text-decoration: underline; text-underline-offset: 3px; }
+#modal #mBox.material-editor-box .nl-actions > .gbtn + .gbtn { border-left: 1px solid var(--me-line) !important; border-radius: 0; }
+#modal #mBox.material-editor-box .nl-chip { display: contents; }
+#modal #mBox.material-editor-box .nl-chip .nl-use {
+ min-height: 26px;
+ padding: 0 10px;
+ border-radius: 999px;
+ border: 1px solid var(--me-line) !important;
+ background: var(--inner, rgba(0,0,0,.03)) !important;
+ box-shadow: none !important;
+ transform: none !important;
+ font-size: var(--me-small) !important;
+ font-weight: 400;
+ color: var(--text);
+}
+#modal #mBox.material-editor-box .nl-chip .nl-use::before,
+#modal #mBox.material-editor-box .nl-chip .nl-use::after { display: none !important; }
+#modal #mBox.material-editor-box .nl-chip .nl-use:hover { border-color: var(--border-strong, var(--text-2)) !important; }
+#modal #mBox.material-editor-box .nl-empty { font-size: var(--me-small) !important; color: var(--text-3, var(--text-2)); }
+
+/* ---------- 参考图区：标题行（参考图 / 从画过的图里挑）→ 选项行 → 缩略图 ---------- */
+#modal #mBox.material-editor-box .prompt-gallery-inline {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) auto;
+ grid-template-areas: "h from" "opt opt" "imgs imgs" "box box";
+ align-items: center;
+ gap: 8px 12px;
+ margin: 0;
+}
+#modal #mBox.material-editor-box .prompt-gallery-inline > .sec-h { grid-area: h; }
+#modal #mBox.material-editor-box .prompt-gallery-inline > .btns { grid-area: from; margin: 0 !important; }
+#modal #mBox.material-editor-box .prompt-gallery-inline > #uiDraftOptions { grid-area: opt; }
+#modal #mBox.material-editor-box .prompt-gallery-inline > #aeImgs { grid-area: imgs; }
+#modal #mBox.material-editor-box .prompt-gallery-inline > #aeFromBox { grid-area: box; }
+#modal #mBox.material-editor-box .prompt-gallery-inline > .hint { display: none; }
+#modal #mBox.material-editor-box [data-editor-area="preview"].material-editor-field { gap: 8px; }
+
+/* 选项行：小号分段按钮 + 小号下拉，宽度跟着文字 */
+#modal #mBox.material-editor-box #uiDraftOptions {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 8px 20px;
+ margin: 0;
+ padding: 0;
+ border: 0;
+ font-size: var(--me-small) !important;
+ color: var(--text-2);
+}
+#modal #mBox.material-editor-box #uiDraftOptions :is(label, .material-editor-source) {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ margin: 0;
+ font-size: var(--me-small) !important;
+ color: var(--text-2);
+ white-space: nowrap;
+}
+#modal #mBox.material-editor-box #uiDraftSource.seg { display: inline-flex; flex-wrap: nowrap; padding: 2px; min-height: 28px; }
+#modal #mBox.material-editor-box #uiDraftSource .seg-btn {
+ min-height: 24px !important;
+ padding: 0 10px !important;
+ font-size: var(--me-small) !important;
+ line-height: 1;
+}
+#modal #mBox.material-editor-box #uiDraftOptions select {
+ width: auto !important;
+ inline-size: auto !important;
+ min-width: 0;
+ height: 28px;
+ min-height: 28px !important;
+ padding: 0 26px 0 10px !important;
+ font-size: var(--me-small) !important;
+ line-height: 26px;
+ background-position: right 8px center;
+}
+
+/* 缩略图：没有方格底，卡片就是图片本身的大小；来源和“更换”叠在图片底部 */
+#modal #mBox.material-editor-box #aeImgs { margin: 0; min-height: 0; }
+#modal #mBox.material-editor-box #aeImgs:has(.ref) {
+ display: flex !important;
+ flex-wrap: wrap;
+ align-items: flex-start;
+ gap: 10px;
+ max-block-size: calc((var(--me-thumb) + 32px) * 2 + 10px);
+ overflow-y: auto;
+ overscroll-behavior: contain;
+ scrollbar-gutter: auto;
+ padding: 0;
+}
+#modal #mBox.material-editor-box #aeImgs .ref {
+ position: relative;
+ display: block !important;
+ flex: none;
+ padding-bottom: 26px !important;
+ width: auto !important;
+ max-width: none !important;
+ height: auto !important;
+ min-height: 0 !important;
+ margin: 0;
+ border: 0;
+ background: none !important;
+ overflow: visible;
+ box-shadow: none !important;
+}
+#modal #mBox.material-editor-box #aeImgs .ref > img {
+ display: block;
+ width: auto !important;
+ min-width: 56px;
+ max-width: 220px;
+ height: var(--me-thumb) !important;
+ block-size: var(--me-thumb) !important;
+ min-height: 0 !important;
+ object-fit: contain;
+ background: none !important;
+ border-radius: 8px;
+ box-shadow: 0 0 0 1px var(--me-line);
+}
+#modal #mBox.material-editor-box #aeImgs .ref .ref-no {
+ left: 6px;
+ top: 6px;
+ height: 18px;
+ padding: 0 6px;
+ font-size: var(--me-tiny) !important;
+}
+/* 下方一行小字：左边来源（可点开切换），右边“更换”。不参与撑宽，卡片宽度只由图片决定 */
+#modal #mBox.material-editor-box #aeImgs .ref > :is(select.ui-draft-source, .ui-draft-replace) {
+ position: absolute;
+ bottom: 0;
+ height: 22px;
+ min-height: 22px !important;
+ margin: 0 !important;
+ border: 0 !important;
+ border-radius: 4px;
+ box-shadow: none !important;
+ transform: none !important;
+ background-color: transparent !important;
+ color: var(--text-2) !important;
+ font-size: var(--me-tiny) !important;
+ line-height: 22px;
+}
+#modal #mBox.material-editor-box #aeImgs .ref > select.ui-draft-source {
+ left: 0;
+ right: calc(2.4em + 4px);
+ width: auto !important;
+ inline-size: auto !important;
+ max-inline-size: none !important;
+ min-width: 0;
+ padding: 0 12px 0 0 !important;
+ text-overflow: ellipsis;
+ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M1 1l3 3 3-3' fill='none' stroke='%23888' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+ background-repeat: no-repeat !important;
+ background-position: right 1px center !important;
+ background-size: 8px 5px !important;
+ -webkit-appearance: none;
+ appearance: none;
+}
+#modal #mBox.material-editor-box #aeImgs .ref > .ui-draft-replace { right: 0; width: 2.4em; min-width: 0 !important; padding: 0 !important; text-align: right; }
+#modal #mBox.material-editor-box #aeImgs .ref > :is(select.ui-draft-source, .ui-draft-replace):hover { color: var(--text) !important; }
+#modal #mBox.material-editor-box #aeImgs .ref > .ui-draft-replace::before,
+#modal #mBox.material-editor-box #aeImgs .ref > .ui-draft-replace::after { display: none !important; }
+#modal #mBox.material-editor-box #aeImgs .ref .ref-x { top: 6px; right: 6px; }
+
+/* 添加参考图：和缩略图同高的虚线格 */
+#modal #mBox.material-editor-box #aeAdd {
+ display: inline-flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 6px;
+ width: 96px;
+ height: var(--me-thumb);
+ min-height: 0;
+ margin: 0;
+ padding: 0;
+ border: 1.5px dashed var(--border-strong, var(--me-line)) !important;
+ border-radius: 8px;
+ background: none !important;
+ box-shadow: none !important;
+ transform: none !important;
+ font-size: var(--me-small) !important;
+ color: var(--text-2);
+ white-space: normal;
+}
+#modal #mBox.material-editor-box #aeAdd::before,
+#modal #mBox.material-editor-box #aeAdd::after { display: none !important; }
+#modal #mBox.material-editor-box #aeImgs:not(:has(.ref)) #aeAdd { width: 100%; height: 72px; flex-direction: row; }
+#modal #mBox.material-editor-box .material-editor-reference-actions { margin: 0; }
+
+/* ---------- 手机 ---------- */
+@media (max-width: 640px) {
+ #modal #mBox.material-editor-box { --me-pad: 16px; --me-thumb: 112px; }
+ #modal #mBox.material-editor-box > .m-head { padding: 16px var(--me-pad) 8px; }
+ #modal #mBox.material-editor-box > .m-body { padding: 4px var(--me-pad) 16px; }
+ #modal #mBox.material-editor-box > .m-foot { padding: 10px var(--me-pad) calc(12px + env(safe-area-inset-bottom, 0px)); }
+ #modal #mBox.material-editor-box .material-editor-grid { gap: 14px; }
+ #modal #mBox.material-editor-box .material-editor-grid > [data-editor-area="preview"] { order: 1; }
+ #modal #mBox.material-editor-box .material-editor-grid > [data-editor-area="hair"] { order: 2; }
+ #modal #mBox.material-editor-box .material-editor-grid > [data-editor-area="attachment"] { order: 3; }
+ #modal #mBox.material-editor-box .material-editor-grid :is(input.field, select.field, textarea.field) { font-size: calc(16px * var(--ui-font-scale, 1)) !important; padding: 8px 12px; }
+ #modal #mBox.material-editor-box .material-editor-grid :is(input.field, select.field) { height: 42px; min-height: 42px; }
+ #modal #mBox.material-editor-box :is(#uiPromptNote) { height: 42px; min-height: 42px; }
+ #modal #mBox.material-editor-box :is(#uiPromptText, #aeTags, #rePrompt) { min-height: 112px; }
+ #modal #mBox.material-editor-box :is(#uiPromptNeg, #aeNeg, #reNeg) { min-height: 80px; }
+ #modal #mBox.material-editor-box .material-editor-grid .gbtn.sm { min-height: 34px; }
+ #modal #mBox.material-editor-box .nl-chip .nl-use { min-height: 32px; }
+ #modal #mBox.material-editor-box .nl-actions > .gbtn { min-height: 32px; }
+ #modal #mBox.material-editor-box .nl-favorites { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: none; padding: 0 0 2px; }
+ #modal #mBox.material-editor-box .nl-favorites::-webkit-scrollbar { display: none; }
+ #modal #mBox.material-editor-box .nl-chip .nl-use { flex: none; white-space: nowrap; }
+ #modal #mBox.material-editor-box #uiDraftSource .seg-btn { min-height: 30px !important; }
+ #modal #mBox.material-editor-box #uiDraftOptions select { height: 34px; min-height: 34px !important; font-size: calc(16px * var(--ui-font-scale, 1)) !important; }
+ #modal #mBox.material-editor-box #aeImgs .ref { padding-bottom: 32px !important; }
+ #modal #mBox.material-editor-box #aeImgs .ref > :is(select.ui-draft-source, .ui-draft-replace) { height: 30px; min-height: 30px !important; line-height: 30px; }
+ #modal #mBox.material-editor-box .m-foot .gbtn { min-height: 40px; }
+}
+/* ===== EDITOR-REDESIGN END ===== */
+
+/* ===== EDITOR-REDESIGN v2 2026-12-06：卡片展示改分段按钮；手机字号调小 ===== */
+#modal #mBox.material-editor-box #uiDraftCountSeg.seg { display: inline-flex; flex-wrap: nowrap; padding: 2px; min-height: 28px; }
+#modal #mBox.material-editor-box #uiDraftCountSeg .seg-btn {
+ min-height: 24px !important;
+ padding: 0 10px !important;
+ font-size: var(--me-small) !important;
+ line-height: 1;
+ white-space: nowrap;
+}
+#modal #mBox.material-editor-box #uiDraftCount[hidden] { display: none !important; }
+@media (max-width: 640px) {
+ #modal #mBox.material-editor-box { --me-input: calc(14px * var(--ui-font-scale, 1)); }
+ #modal #mBox.material-editor-box .material-editor-grid :is(input.field, select.field, textarea.field) { font-size: var(--me-input) !important; }
+ #modal #mBox.material-editor-box #uiDraftCountSeg .seg-btn,
+ #modal #mBox.material-editor-box #uiDraftSource .seg-btn { min-height: 30px !important; font-size: var(--me-small) !important; }
+ @supports (-webkit-touch-callout: none) {
+  #modal #mBox.material-editor-box .material-editor-grid :is(input.field, select.field, textarea.field):focus { font-size: max(calc(16px * var(--ui-font-scale,1)), var(--me-input)) !important; }
+ }
+}
+/* ===== EDITOR-REDESIGN v2 END ===== */
+
+/* ===== EDITOR-REDESIGN v3 2026-12-06：工具按钮改扁平胶囊并紧跟字段名；间距与对齐统一 =====
+   规则：字段名行高 28、与输入框间距 6；字段之间 16；工具胶囊高 26，描边 1px，无阴影，与“常用负面”标签同款。 */
+#modal #mBox.material-editor-box {
+ --me-chip-h: 26px;
+ --me-chip-border: 1px solid var(--me-line);
+ --me-chip-bg: var(--inner, rgba(0, 0, 0, .03));
+}
+@media (max-width: 640px) { #modal #mBox.material-editor-box { --me-chip-h: 32px; } }
+
+/* 1. 所有“字段名 + 按钮”行：同高，按钮紧跟字段名，不再被推到最右边 */
+#modal #mBox.material-editor-box .material-editor-field-head,
+#modal #mBox.material-editor-box .prompt-gallery-inline > .sec-h-row {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 8px 12px;
+ min-height: 28px;
+}
+#modal #mBox.material-editor-box .material-editor-field-head > :is(label, span):first-child { margin-inline-end: 0; }
+#modal #mBox.material-editor-box [data-editor-area="text"] > label,
+#modal #mBox.material-editor-box [data-editor-area="negative"] .material-editor-field-head > label { line-height: 28px; }
+
+/* 2. 胶囊样式（从画过的图里挑 / 让助手看图写外貌 / 让助手整理格式 / 在对话里改 / 添加参考图 / Vibe 底部按钮） */
+#modal #mBox.material-editor-box :is(
+ #aeFrom, #reAi, #aeFix, #aeChatBtn, #uiHairVariants .ui-hair-head .gbtn,
+ .material-editor-reference-actions > .gbtn, .material-editor-tools > .gbtn,
+ [data-material-editor-kind="vibe"] .m-body > .btns > .gbtn
+):not(.danger) {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ min-height: var(--me-chip-h);
+ height: var(--me-chip-h);
+ padding: 0 12px !important;
+ border: var(--me-chip-border) !important;
+ border-radius: 999px !important;
+ background: var(--me-chip-bg) !important;
+ box-shadow: none !important;
+ transform: none !important;
+ font-size: var(--me-small) !important;
+ font-weight: 400;
+ line-height: 1;
+ color: var(--text) !important;
+ white-space: nowrap;
+}
+#modal #mBox.material-editor-box :is(#aeFrom, #reAi, #aeFix, #aeChatBtn, .material-editor-tools > .gbtn):not(.danger):hover { border-color: var(--border-strong, var(--text-2)) !important; }
+#modal #mBox.material-editor-box :is(#aeFrom, #reAi, #aeFix, #aeChatBtn, .material-editor-tools > .gbtn)::before,
+#modal #mBox.material-editor-box :is(#aeFrom, #reAi, #aeFix, #aeChatBtn, .material-editor-tools > .gbtn)::after { display: none !important; }
+#modal #mBox.material-editor-box :is(#aeFrom, #reAi, #aeFix, #aeChatBtn) .i { width: 14px; height: 14px; flex: none; }
+/* 危险按钮保持原来的红色文字，只是同样做成胶囊 */
+#modal #mBox.material-editor-box [data-material-editor-kind="vibe"] .m-body > .btns > .gbtn.danger {
+ min-height: var(--me-chip-h); height: var(--me-chip-h); padding: 0 12px !important;
+ border-radius: 999px !important; box-shadow: none !important; transform: none !important; font-size: var(--me-small) !important;
+}
+
+/* 3. “让助手看图写外貌 / 整理格式”等工具行：从输入框下方挪到字段名行右侧不可行（DOM 在输入框之后），
+   所以固定为输入框下方一行，与输入框左缘对齐，间距 8。 */
+#modal #mBox.material-editor-box .material-editor-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+#modal #mBox.material-editor-box .material-editor-tools > .hint { font-size: var(--me-small); color: var(--text-3, var(--text-2)); }
+#modal #mBox.material-editor-box .material-editor-tools:empty { display: none; }
+
+/* 4. 参考图标题行：标题 + 从画过的图里挑 紧挨在一起（原来分在两端） */
+#modal #mBox.material-editor-box [data-editor-area="preview"] .material-editor-field-head { justify-content: flex-start; }
+#modal #mBox.material-editor-box .prompt-gallery-inline {
+ grid-template-columns: auto auto minmax(0, 1fr);
+ grid-template-areas: "h from ." "opt opt opt" "imgs imgs imgs" "box box box";
+ column-gap: 12px;
+}
+#modal #mBox.material-editor-box .prompt-gallery-inline > .sec-h { min-height: 28px; display: flex; align-items: center; }
+
+/* 5. 常用负面：标题行高度和胶囊一致；右侧文字按钮与左侧标题垂直居中 */
+#modal #mBox.material-editor-box .nl-fast { align-items: center; row-gap: 8px; }
+#modal #mBox.material-editor-box .nl-h { line-height: 24px; }
+#modal #mBox.material-editor-box .nl-chip .nl-use { min-height: var(--me-chip-h); height: var(--me-chip-h); }
+#modal #mBox.material-editor-box .nl-actions > .gbtn { min-height: 24px; }
+
+/* 6. 参考图选项行（这次添加为 / 卡片展示）：两组等高、等间距 */
+#modal #mBox.material-editor-box #uiDraftOptions { gap: 8px 24px; min-height: 28px; }
+#modal #mBox.material-editor-box #uiDraftOptions > .material-editor-source { gap: 8px; }
+
+/* 7. 发型方案区（角色）：标题行与按钮同行，字号并入 4 档 */
+#modal #mBox.material-editor-box .ui-hair-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+#modal #mBox.material-editor-box .ui-hair-head b { font-size: var(--me-label) !important; }
+#modal #mBox.material-editor-box :is(.ui-hair-option, .ui-hair-option span, .ui-note, .ui-hair-edit .ui-choice-label) { font-size: var(--me-small) !important; }
+#modal #mBox.material-editor-box .ui-hair-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+#modal #mBox.material-editor-box .ui-hair-option { min-height: var(--me-chip-h); padding: 0 12px; border-radius: 999px; }
+
+/* 8. Vibe 弹窗：封面不再被拉成 830×1215 的大图，限高 120 居中；说明与按钮对齐 */
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] .ui-gallery-pictures,
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] .ui-gallery-picture { max-height: 120px; }
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] .ui-gallery-picture { border-radius: 8px; overflow: hidden; }
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] .ui-gallery-head { justify-content: flex-start; margin: 8px 0 0; }
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] .ui-gallery-head button { font-size: var(--me-small); color: var(--text-2); }
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] [data-editor-area="detail"] { gap: 4px; }
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] [data-editor-area="detail"] .ui-note { margin: 0; font-size: var(--me-small) !important; line-height: 1.6; }
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] .m-body > .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+/* ===== EDITOR-REDESIGN v3 END ===== */
+
+/* ===== EDITOR-REDESIGN v4 2026-12-06：工具按钮排到字段名同一行；发型方案、Vibe 对齐 ===== */
+/* A. 角色提示词 / 画师串：字段名 + 工具胶囊在同一行，输入框在下一行 */
+#modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field {
+ grid-template-columns: auto minmax(0, 1fr);
+ grid-template-areas: "lab tools" "inp inp" "fix fix" "orig orig";
+ column-gap: 12px;
+ row-gap: 6px;
+ align-items: center;
+}
+#modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field > label { grid-area: lab; line-height: 28px; }
+#modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field > textarea { grid-area: inp; }
+#modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field > .material-editor-tools { grid-area: tools; justify-self: start; min-width: 0; }
+#modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field > #aeFixBox { grid-area: fix; }
+#modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field > #aeOrigBox { grid-area: orig; }
+
+/* B. 常用负面右侧文字按钮：最后一个贴齐输入框右边缘 */
+#modal #mBox.material-editor-box .nl-actions > .gbtn:last-child { padding-right: 0 !important; }
+
+/* C. 发型方案：去掉内缩的卡片，和其他分区一样顶到同一条左边线；标题 + 新增发型 同一行 */
+#modal #mBox.material-editor-box [data-editor-area="hair"] {
+ padding: 16px 0 0 !important;
+ border-radius: 0 !important;
+ border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important;
+ background: none !important;
+ box-shadow: none !important;
+}
+#modal #mBox.material-editor-box .ui-hair-head {
+ display: grid;
+ grid-template-columns: auto auto minmax(0, 1fr);
+ grid-template-areas: "t add ." "note note note";
+ align-items: center;
+ gap: 6px 12px;
+ margin: 0 0 12px;
+}
+#modal #mBox.material-editor-box .ui-hair-head > div { display: contents; }
+#modal #mBox.material-editor-box .ui-hair-head b { grid-area: t; line-height: 28px; }
+#modal #mBox.material-editor-box .ui-hair-head p { grid-area: note; margin: 0; line-height: 1.5; color: var(--text-3, var(--text-2)); }
+#modal #mBox.material-editor-box .ui-hair-head > .gbtn { grid-area: add; }
+#modal #mBox.material-editor-box .ui-hair-option { height: var(--me-chip-h); min-height: var(--me-chip-h); line-height: 1; display: inline-flex; align-items: center; }
+#modal #mBox.material-editor-box .ui-hair-edit {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) auto;
+ align-items: end;
+ gap: 8px 12px;
+ margin: 0 0 8px;
+}
+#modal #mBox.material-editor-box [data-editor-area="hair"] > .ui-note { margin: 0; color: var(--text-3, var(--text-2)); }
+
+/* D. 危险按钮也做成胶囊：保留红色文字，高度和其他胶囊一致 */
+#modal #mBox.material-editor-box :is(.ui-hair-edit > .gbtn.danger, [data-material-editor-kind="vibe"] .m-body > .btns > .gbtn.danger) {
+ display: inline-flex; align-items: center;
+ height: var(--me-chip-h); min-height: var(--me-chip-h);
+ padding: 0 12px !important;
+ border: var(--me-chip-border) !important;
+ border-radius: 999px !important;
+ background: var(--me-chip-bg) !important;
+ box-shadow: none !important;
+ transform: none !important;
+ font-size: var(--me-small) !important;
+ line-height: 1;
+}
+#modal #mBox.material-editor-box :is(.ui-hair-edit > .gbtn.danger, [data-material-editor-kind="vibe"] .m-body > .btns > .gbtn.danger)::before,
+#modal #mBox.material-editor-box :is(.ui-hair-edit > .gbtn.danger, [data-material-editor-kind="vibe"] .m-body > .btns > .gbtn.danger)::after { display: none !important; }
+
+/* E. Vibe 封面：固定高 120，图片按比例放进去，不再被裁成一条放大的局部 */
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] .ui-gallery-pictures { display: flex; gap: 10px; height: 120px; max-height: 120px; }
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] .ui-gallery-picture { flex: none; width: auto; height: 120px; max-height: 120px; padding: 0; border: 0; background: none; box-shadow: 0 0 0 1px var(--me-line); }
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] .ui-gallery-picture img { display: block; width: auto; max-width: 100%; height: 120px; object-fit: contain; }
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] .ui-gallery { margin: 0; }
+
+@media (max-width: 640px) {
+ #modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field { grid-template-columns: minmax(0, 1fr); grid-template-areas: "lab" "tools" "inp" "fix" "orig"; row-gap: 6px; }
+ #modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field > label { line-height: 1.4; }
+ #modal #mBox.material-editor-box .ui-hair-head { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "t add" "note note"; }
+ #modal #mBox.material-editor-box .ui-hair-head > .gbtn { justify-self: start; }
+ #modal #mBox.material-editor-box .ui-hair-edit { grid-template-columns: minmax(0, 1fr); }
+ #modal #mBox.material-editor-box .ui-hair-edit > .gbtn.danger { justify-self: start; }
+}
+/* ===== EDITOR-REDESIGN v4 END ===== */
+
+/* ===== EDITOR-REDESIGN v5 2026-12-06：按钮体系统一（去掉纸纹立体按钮，全部扁平胶囊）+ 位置统一 =====
+   主按钮：保存（实心）　次按钮：描边胶囊　危险：红字描边　标签：浅底无描边　关闭：透明圆形
+   字段旁的小操作一律紧跟字段名（靠左）；底栏：删除在最左，取消、保存在最右。 */
+#modal #mBox.material-editor-box {
+ --me-edge: color-mix(in srgb, var(--text) 22%, transparent);
+ --me-fill: color-mix(in srgb, var(--text) 5%, transparent);
+ --me-chip-border: 1px solid var(--me-edge);
+ --me-chip-bg: transparent;
+ --me-danger: var(--danger, #b84b4b);
+ --me-foot-h: 36px;
+}
+@media (max-width: 640px) { #modal #mBox.material-editor-box { --me-foot-h: 40px; } }
+
+/* 1. 基础：弹窗里所有 .gbtn 去掉纸纹，统一成描边胶囊 */
+#modal #mBox.material-editor-box.material-editor-box .gbtn:not(.seg-btn):not(.ref-x)::before,
+#modal #mBox.material-editor-box.material-editor-box .gbtn:not(.seg-btn):not(.ref-x)::after,
+#modal #mBox.material-editor-box.material-editor-box button.mini::before,
+#modal #mBox.material-editor-box.material-editor-box button.mini::after { display: none !important; content: none !important; }
+#modal #mBox.material-editor-box.material-editor-box .gbtn:not(.seg-btn):not(.ref-x) {
+ appearance: none;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 6px;
+ height: var(--me-chip-h);
+ min-height: var(--me-chip-h);
+ padding: 0 12px !important;
+ border: var(--me-chip-border) !important;
+ border-radius: 999px !important;
+ background: transparent !important;
+ background-image: none !important;
+ box-shadow: none !important;
+ transform: none !important;
+ font-size: var(--me-small) !important;
+ font-weight: 400;
+ line-height: 1;
+ color: var(--text) !important;
+ white-space: nowrap;
+}
+#modal #mBox.material-editor-box.material-editor-box .gbtn:not(.seg-btn):not(.ref-x):hover { background: var(--me-fill) !important; border-color: color-mix(in srgb, var(--text) 38%, transparent) !important; }
+#modal #mBox.material-editor-box.material-editor-box .gbtn:not(.seg-btn):not(.ref-x):active { background: color-mix(in srgb, var(--text) 9%, transparent) !important; }
+#modal #mBox.material-editor-box.material-editor-box .gbtn .i { width: 14px; height: 14px; flex: none; }
+
+/* 2. 底栏：删除（最左，危险）/ 取消（次）/ 保存（主，实心） */
+#modal #mBox.material-editor-box.material-editor-box .m-foot .gbtn:not(.seg-btn):not(.sm) {
+ height: var(--me-foot-h);
+ min-height: var(--me-foot-h);
+ padding: 0 18px !important;
+ font-size: var(--me-label) !important;
+}
+#modal #mBox.material-editor-box.material-editor-box .m-foot .gbtn.solid:not(.seg-btn) {
+ background: var(--text) !important;
+ border-color: var(--text) !important;
+ color: var(--modal, #fff) !important;
+ font-weight: 500;
+}
+#modal #mBox.material-editor-box.material-editor-box .m-foot .gbtn.solid:not(.seg-btn):hover { background: color-mix(in srgb, var(--text) 86%, transparent) !important; }
+#modal #mBox.material-editor-box.material-editor-box .gbtn.danger:not(.seg-btn) {
+ color: var(--me-danger) !important;
+ border-color: color-mix(in srgb, var(--me-danger) 38%, transparent) !important;
+}
+#modal #mBox.material-editor-box.material-editor-box .gbtn.danger:not(.seg-btn):hover { background: color-mix(in srgb, var(--me-danger) 8%, transparent) !important; border-color: color-mix(in srgb, var(--me-danger) 60%, transparent) !important; }
+#modal #mBox.material-editor-box .m-foot > .danger { margin-right: auto; }
+
+/* 3. 关闭 ✕：透明圆形，没有纸纹和边框 */
+#modal #mBox.material-editor-box.material-editor-box .m-head .gbtn.ic:not(.seg-btn) {
+ width: 32px; height: 32px; min-height: 32px; padding: 0 !important;
+ border: 0 !important; border-radius: 50% !important; background: transparent !important;
+ color: var(--text-2) !important;
+}
+#modal #mBox.material-editor-box.material-editor-box .m-head .gbtn.ic:not(.seg-btn):hover { background: var(--me-fill) !important; color: var(--text) !important; }
+
+/* 4. 标签类（常用负面、发型选项）：浅底、无描边，选中才有描边 */
+#modal #mBox.material-editor-box.material-editor-box .nl-chip .gbtn.nl-use:not(.seg-btn) {
+ border-color: transparent !important;
+ background: var(--me-fill) !important;
+}
+#modal #mBox.material-editor-box.material-editor-box .nl-chip .gbtn.nl-use:not(.seg-btn):hover { background: color-mix(in srgb, var(--text) 10%, transparent) !important; }
+#modal #mBox.material-editor-box .ui-hair-option {
+ border: 1px solid transparent !important;
+ background: var(--me-fill) !important;
+ box-shadow: none !important;
+ color: var(--text);
+}
+#modal #mBox.material-editor-box .ui-hair-option.on { border-color: var(--ui-accent, var(--text)) !important; background: transparent !important; }
+
+/* 5. 常用负面：“保存当前负面 / 管理负面”也紧跟标题，成为描边胶囊，和下面的浅底标签一眼分开 */
+#modal #mBox.material-editor-box .nl-fast {
+ grid-template-columns: auto auto minmax(0, 1fr);
+ grid-template-areas: "h actions ." "fav fav fav";
+ column-gap: 12px;
+}
+#modal #mBox.material-editor-box .nl-actions { display: flex; gap: 8px; }
+#modal #mBox.material-editor-box.material-editor-box .nl-actions > .gbtn,
+#modal #mBox.material-editor-box.material-editor-box .nl-actions > .gbtn + .gbtn { border-left: var(--me-chip-border) !important; }
+#modal #mBox.material-editor-box.material-editor-box .nl-actions > .gbtn:last-child { padding-right: 12px !important; }
+#modal #mBox.material-editor-box .nl-h { line-height: var(--me-chip-h); }
+
+/* 6. “管理预览”（Vibe）与其他次按钮一致 */
+#modal #mBox.material-editor-box[data-material-editor-kind="vibe"] .ui-gallery-head { justify-content: flex-start; margin: 8px 0 0; }
+#modal #mBox.material-editor-box.material-editor-box[data-material-editor-kind="vibe"] .ui-gallery-head button {
+ height: var(--me-chip-h); padding: 0 12px; border: var(--me-chip-border); border-radius: 999px; background: transparent; font-size: var(--me-small); color: var(--text);
+}
+
+/* 7. 发型方案：删除这个方案跟在方案名字输入框右边已有布局；其余沿用上面规则 */
+/* ===== EDITOR-REDESIGN v5 END ===== */
+
+/* v5 补丁：「添加参考图」是和缩略图同高的虚线方格，不是胶囊 */
+#modal #mBox.material-editor-box #aeAdd.gbtn {
+ flex-direction: column !important;
+ gap: 6px !important;
+ width: 96px !important;
+ height: var(--me-thumb) !important;
+ min-height: 0 !important;
+ padding: 0 !important;
+ border: 1.5px dashed color-mix(in srgb, var(--text) 30%, transparent) !important;
+ border-radius: 8px !important;
+ white-space: normal !important;
+ color: var(--text-2) !important;
+}
+#modal #mBox.material-editor-box #aeImgs:not(:has(.ref)) #aeAdd.gbtn { width: 100% !important; height: 64px !important; flex-direction: row !important; }
+#modal #mBox.material-editor-box .material-editor-reference-actions > #aeAdd.gbtn { width: auto !important; height: var(--me-chip-h) !important; flex-direction: row !important; padding: 0 12px !important; border: var(--me-chip-border) !important; border-radius: 999px !important; }
+/* ===== EDITOR-REDESIGN v5 PATCH END ===== */
+
+/* ===== EDITOR-REDESIGN v6 2026-12-06：行高统一 / 空容器不占位 / 手机常用负面不折行 / 操作按钮一律靠左 ===== */
+#modal #mBox.material-editor-box { --me-row: 28px; }
+
+/* 1. 所有字段名所在的行同高 28：字段名到输入框的视觉距离处处一样 */
+#modal #mBox.material-editor-box :is(
+ .material-editor-field > label, .material-editor-field > span,
+ .material-editor-field-head > :is(label, span),
+ .prompt-gallery-inline > .sec-h, .ui-hair-head b, .nl-h
+) { line-height: var(--me-row); min-height: var(--me-row); }
+#modal #mBox.material-editor-box :is(
+ .material-editor-grid > label.ui-choice-label, .pc-editor-fields > label.ui-choice-label, .ui-hair-edit label.ui-choice-label
+) { line-height: var(--me-row); }
+#modal #mBox.material-editor-box .material-editor-grid :is(input.field, select.field, textarea.field) { line-height: 1.5; }
+#modal #mBox.material-editor-box .material-editor-field-head { min-height: var(--me-row); }
+/* 手机胶囊 32 高，行仍是 28：用负外边距让它向上下各借 2px，不撑高 */
+@media (max-width: 640px) {
+ #modal #mBox.material-editor-box :is(.material-editor-field-head, .material-editor-tools, .nl-actions, .prompt-gallery-inline > .btns, .ui-hair-head) > .gbtn { margin-block: -2px; }
+}
+
+/* 2. 文字区（角色提示词 / 画师串）：只有“字段名+工具”和“输入框”两行；助手结果框有内容才占行 */
+#modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field {
+ grid-template-columns: auto minmax(0, 1fr);
+ grid-template-areas: "lab tools" "inp inp";
+ column-gap: 12px;
+ row-gap: 6px;
+}
+#modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field > :is(#aeFixBox, #aeOrigBox) { grid-area: auto; grid-column: 1 / -1; }
+#modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field > :is(#aeFixBox, #aeOrigBox):empty { display: none; }
+@media (max-width: 640px) {
+ #modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "lab tools" "inp inp"; }
+ #modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field > label { line-height: var(--me-row); }
+ #modal #mBox.material-editor-box [data-editor-area="text"].material-editor-field > .material-editor-tools { flex-wrap: wrap; row-gap: 4px; }
+}
+
+/* 3. 常用负面：标题 + 两个按钮同一行（放不下才折到下一行），标签在下一行 */
+#modal #mBox.material-editor-box .nl-fast {
+ grid-template-columns: auto minmax(0, 1fr);
+ grid-template-areas: "h actions" "fav fav";
+ column-gap: 12px;
+}
+#modal #mBox.material-editor-box .nl-actions { flex-wrap: wrap; justify-self: start; row-gap: 4px; }
+@media (max-width: 640px) { #modal #mBox.material-editor-box .nl-actions > .gbtn { padding: 0 10px !important; } }
+
+/* 4. 弹窗头：标题与关闭按钮垂直居中对齐 */
+#modal #mBox.material-editor-box > .m-head { display: flex; align-items: center; justify-content: space-between; }
+
+/* 5. 发型方案：“方案名字 [删除这个方案]”同一行，输入框在下一行，按钮靠左跟在字段名后面 */
+#modal #mBox.material-editor-box .ui-hair-edit {
+ display: grid;
+ grid-template-columns: auto minmax(0, 1fr);
+ grid-template-areas: "txt btn" "inp inp";
+ align-items: center;
+ column-gap: 12px;
+ row-gap: 6px;
+ margin: 0 0 8px;
+}
+#modal #mBox.material-editor-box .ui-hair-edit > label.ui-choice-label { display: contents; }
+#modal #mBox.material-editor-box .ui-hair-edit > label.ui-choice-label > input { grid-area: inp; }
+#modal #mBox.material-editor-box .ui-hair-edit > .gbtn.danger { grid-area: btn; justify-self: start; }
+/* ===== EDITOR-REDESIGN v6 END ===== */
+
+/* ===== EDITOR-REDESIGN v7 2026-12-06：去掉输入框占位提示；手机端常用负面一行放下 ===== */
+/* 1. 弹窗里所有输入框的灰色占位提示全部隐藏（有内容时本来就不显示） */
+#modal #mBox.material-editor-box :is(input, textarea)::placeholder { color: transparent !important; opacity: 0 !important; }
+#modal #mBox.material-editor-box :is(input, textarea)::-webkit-input-placeholder { color: transparent !important; opacity: 0 !important; }
+#modal #mBox.material-editor-box :is(input, textarea)::-moz-placeholder { color: transparent !important; opacity: 0 !important; }
+
+/* 2. 常用负面按钮：桌面显示完整文案，手机显示短文案 */
+#modal #mBox.material-editor-box .nl-short { display: none; }
+@media (max-width: 640px) {
+ #modal #mBox.material-editor-box .nl-long { display: none; }
+ #modal #mBox.material-editor-box .nl-short { display: inline; }
+ #modal #mBox.material-editor-box .nl-fast { column-gap: 8px; }
+ #modal #mBox.material-editor-box .nl-actions { flex-wrap: nowrap; gap: 6px; }
+ #modal #mBox.material-editor-box.material-editor-box .nl-actions > .gbtn { padding: 0 9px !important; gap: 3px; flex: none; }
+ #modal #mBox.material-editor-box .nl-h { white-space: nowrap; }
+}
+/* ===== EDITOR-REDESIGN v7 END ===== */
+
+/* v7 补丁：按钮文字放进单个 .nl-txt，flex 的 gap 只作用在「＋」和文字之间，不再切开「管理负面」 */
+#modal #mBox.material-editor-box .nl-actions .nl-txt { display: inline; }
+#modal #mBox.material-editor-box .nl-actions .nl-plus { flex: none; }
+/* ===== EDITOR-REDESIGN v7 PATCH END ===== */
 </style>
 <style id="theme-controls">/*【代码地图】功能区：全站框架、主题与手机外壳｜管：主题开关、勾选框、开关、滑块的外观｜详见 代码地图.md */
 /* 只改变外观和点击占位；保留原生 checked/disabled、按钮 .on 和原事件。 */
@@ -3769,6 +4884,47 @@ html[data-ui-theme] #app .ch-top>button{height:44px;min-height:44px;margin-block
 
 /* 手机作者卡：标题、数量与按钮使用各自的层级，长名称不撑开卡片。 */
 @media(max-width:600px){#uiAuthorGrid .ui-author-head{gap:8px;align-items:flex-start;margin:10px 0 12px}#uiAuthorGrid .ui-author-head>:is(img,svg){width:28px;height:28px;flex:none}#uiAuthorGrid .ui-author-head>div{min-width:0;flex:1}#uiAuthorGrid .ui-author-head h2{font-family:var(--sans);font-size:calc(16px * var(--ui-font-scale,1));line-height:1.5;font-weight:500;word-break:normal;overflow-wrap:anywhere;margin:0 0 4px;text-wrap:pretty}#uiAuthorGrid .ui-author-head small{display:block;font-size:calc(12px * var(--ui-font-scale,1));line-height:1.6}#uiAuthorGrid .ui-card>p{font-size:calc(12px * var(--ui-font-scale,1));line-height:1.65}#uiAuthorGrid .ui-card-foot{gap:8px;display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding-top:10px}#uiAuthorGrid .ui-card-foot .gbtn{width:100%;min-width:0;min-height:44px;height:auto;font-size:calc(13px * var(--ui-font-scale,1));padding:8px 4px;white-space:normal}#uiPage-authors .lib-search{align-items:center;flex-wrap:nowrap}#uiAuthorSearch{min-width:0;flex:1}#uiAuthorSearchCount{flex:none;font-size:calc(12px * var(--ui-font-scale,1));white-space:nowrap}.ui-author-overview .ui-author-head{gap:10px}.ui-author-overview .ui-author-head h2{font-size:calc(20px * var(--ui-font-scale,1))!important;line-height:1.5}.ui-author-overview .ui-author-head>:is(img,svg){width:36px;height:36px}}
+
+/* 画图页面卡片删除按钮（小红色垃圾桶） */
+.collection-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin-left: 4px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--danger, #b84b4b);
+  opacity: 0.7;
+  transition: opacity 0.2s, background 0.2s, transform 0.15s;
+  cursor: pointer;
+}
+.collection-delete:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--danger, #b84b4b) 10%, transparent);
+  transform: scale(1.05);
+}
+.collection-delete:active {
+  transform: scale(0.95);
+}
+.collection-delete .i {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+/* 卡片标题区域：收藏和删除按钮并排 */
+.uq-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.uq-card-heading strong {
+  flex: 1;
+  min-width: 0;
+}
 </style>
 <style id="history-controls-style">
 /* History size and daily counts; original pictures retain their aspect ratio. */
@@ -3902,7 +5058,7 @@ html[data-ui-theme=porcelain] #mBox.backup-vault-dialog,html[data-ui-theme=porce
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-3f35f0ee79c2.png">
 <meta name="referrer" content="no-referrer">
-<meta name="atelier-version" content="2df0aa654c330fc4bcaf">
+<meta name="atelier-version" content="6364b1fd1f951a59bc9c">
 </head>
 <body>
 <!-- ===== 图标 ===== -->
@@ -3951,7 +5107,20 @@ html[data-ui-theme=porcelain] #mBox.backup-vault-dialog,html[data-ui-theme=porce
   <header class="top">
     <div class="top-l"><div class="brand">
       <img class="brand-img illus" src="data:image/webp;base64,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" alt="">
-      <div class="brand-t"><span class="brand-en" style="font-family:var(--serif-cn);letter-spacing:.16em">生图工坊</span><span class="brand-cn" style="font-family:var(--serif);font-style:italic;letter-spacing:.08em">Image Workshop</span></div>
+      <div id="atelierStartupStatus" title="正在读取本机资料…" hidden><span role="status">正在读取本机资料…</span><button type="button" class="gbtn sm" hidden onclick="location.reload()">重新加载</button></div><script>
+{
+ const notice = document.getElementById('atelierStartupStatus');
+ setTimeout(() => {
+  if (!notice.dataset.state) notice.hidden = false;
+ }, 600);
+ setTimeout(() => {
+  if (notice.dataset.state) return;
+  notice.hidden = false;
+  notice.title = notice.querySelector('span').textContent = '仍在读取本机资料…';
+  notice.querySelector('button').hidden = false;
+ }, 8000);
+}
+</script><div class="brand-t"><span class="brand-en" style="font-family:var(--serif-cn);letter-spacing:.16em">生图工坊</span><span class="brand-cn" style="font-family:var(--serif);font-style:italic;letter-spacing:.08em">Image Workshop</span></div>
     </div><div class="rb-now" id="rbNow"></div></div>
     <div class="rb-tabs" id="rbTabs"></div><nav class="ui-nav" aria-label="主要功能"><button data-ui-page="draw"><img data-ui-icon="01-01" alt=""><span>画图</span></button><button data-ui-page="string"><img data-ui-icon="atelier-string" alt=""><span>搓串</span></button><button data-ui-page="authors"><img data-ui-icon="01-02" alt=""><span>作者</span></button><button data-ui-page="library"><img data-ui-icon="12-06" alt=""><span>素材</span></button><button data-ui-page="history"><img data-ui-icon="01-03" alt=""><span>历史</span></button></nav>
     <div class="top-act">
@@ -3969,20 +5138,7 @@ html[data-ui-theme=porcelain] #mBox.backup-vault-dialog,html[data-ui-theme=porce
   <div class="rb-pop glass pop-p" id="rbPop"></div>
   <div class="rb-edit glass pop-p" id="rbEdit"></div>
 
-  <div id="atelierStartupStatus" role="status" hidden><span>正在读取本机资料…</span><button type="button" hidden onclick="location.reload()">重新加载</button></div><script>
-{
- const notice = document.getElementById('atelierStartupStatus');
- setTimeout(() => {
-  if (!notice.dataset.state) notice.hidden = false;
- }, 600);
- setTimeout(() => {
-  if (notice.dataset.state) return;
-  notice.hidden = false;
-  notice.querySelector('span').textContent = '仍在读取本机资料…';
-  notice.querySelector('button').hidden = false;
- }, 8000);
-}
-</script><div class="ui-page-heading" id="uiHeading"></div><main class="main" id="mainArea">
+  <div class="ui-page-heading" id="uiHeading"></div><main class="main" id="mainArea">
     <!-- ===== 左：怎么画 ===== -->
     <aside class="panel glass" id="pLeft">
       <div class="p-head"><div class="p-title">想画什么<small>Prompt</small></div><span class="p-sp"></span></div>
@@ -6847,8 +8003,9 @@ function negLibItemHtml(n) {
   return `<article class="nl-item" data-neg-item="${id}"><div class="nl-item-copy"><strong>${negEsc(n.name)}</strong><span>${negEsc(n.text)}</span></div><div class="nl-item-actions"><button type="button" class="gbtn sm" data-neg-favorite="${id}">${favorite ? "取消常用" : "设为常用"}</button><button type="button" class="gbtn sm" data-neg-edit="${id}">编辑</button><button type="button" class="gbtn sm" data-neg-delete="${id}">删除</button></div><div class="nl-editor" data-neg-editor="${id}" hidden><div class="nl-editor-fields"><label>名称<input class="field" data-neg-name maxlength="40" value="${negEsc(n.name)}"></label><label>分组<input class="field" data-neg-group maxlength="40" value="${negEsc(n.group)}" placeholder="可选，例如作者名"></label><label>负面内容<textarea class="field" data-neg-text rows="3" spellcheck="false">${negEsc(n.text)}</textarea></label></div><div class="nl-editor-actions"><button type="button" class="gbtn sm" data-neg-cancel="${id}">取消</button><button type="button" class="gbtn sm solid nl-save" data-neg-save="${id}">保存修改</button></div></div></article>`;
 }
 function negLibHtml(forId) {
-  const favorites = negLib.filter(n => n.favorite);
-  return `<section class="neg-lib" data-for="${forId}"><div class="nl-fast"><span class="nl-h">常用负面</span><div class="nl-favorites">${favorites.length ? favorites.map(n => `<span class="nl-chip favorite"><button type="button" class="gbtn sm nl-use" data-negfill="${negEsc(n.id)}" data-negfor="${forId}" title="点击填入：${negEsc(n.text)}">${negEsc(n.name)}</button></span>`).join("") : `<span class="nl-empty">暂无收藏</span>`}</div><button type="button" class="gbtn sm nl-add" data-negsave="${forId}" title="保存当前输入框里的负面词">＋ 保存当前负面</button><button type="button" class="gbtn sm nl-manage" data-neg-manage title="管理、搜索和分组负面词">管理负面 · ${negLib.length}</button></div></section>`;
+  const favorites = negLib.filter(n => n.favorite).sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "zh-Hans-CN", { numeric: true }));
+  const editor = forId === "aeNeg" || forId === "reNeg";
+  return `<section class="neg-lib" data-for="${forId}"><div class="nl-fast"><span class="nl-h">常用负面</span><div class="nl-favorites">${favorites.length ? favorites.map(n => `<span class="nl-chip favorite"><button type="button" class="gbtn sm nl-use" data-negfill="${negEsc(n.id)}" data-negfor="${forId}" title="点击填入：${negEsc(n.text)}">${negEsc(n.name)}</button></span>`).join("") : `<span class="nl-empty">暂无收藏</span>`}</div>${editor ? '<div class="nl-actions">' : ""}<button type="button" class="gbtn sm nl-add" data-negsave="${forId}" title="保存当前输入框里的负面词"><span class="nl-plus" aria-hidden="true">＋</span><span class="nl-txt"><span class="nl-long">保存当前负面</span><span class="nl-short">保存当前</span></span></button><button type="button" class="gbtn sm nl-manage" data-neg-manage title="管理、搜索和分组负面词"><span class="nl-txt">管理<span class="nl-long">负面</span> · ${negLib.length}</span></button>${editor ? "</div>" : ""}</div></section>`;
 }
 function negLibraryGroupsHtml() {
   const groups = new Map();
@@ -7085,9 +8242,15 @@ function drawAeImgs() {
   if (box._aeSortCleanup) box._aeSortCleanup();
   const isRole = artDraft.kind === "role", count = Math.min(4, Math.max(1,artDraft.previewCount || (isRole?1:2)));
   box.innerHTML = artDraft.imgs.map((i, n) => `<div class="ref" data-aei="${i.id}" title="按住拖动调整顺序，点一下有更多操作"><img ${i.isNew ? `src="${i.url}"` : `data-aimg="${i.id}"`} alt="" class="chk" draggable="false">${n<count?`<span class="ref-no">预览 ${n+1}</span>`:""}<button class="ref-x" data-aex="${i.id}" title="移掉">${icon("x")}</button></div>`).join("")
-    + `<button class="ref-add" id="aeAdd">${icon("plus")}<span>上传</span></button>`;
+    + (box.closest(".material-editor-box") ? `<button type="button" class="gbtn sm ref-add" id="aeAdd">${icon("plus")}添加参考图</button>` : `<button class="ref-add" id="aeAdd">${icon("plus")}<span>上传</span></button>`);
   if(artDraft.kind==='prompt'){for(const im of box.querySelectorAll('img[data-aimg]')){const picture=artDraft.imgs.find(i=>i.id===im.dataset.aimg);if(picture?._albumItem)uiPictureSrc(picture._albumItem,false).then(src=>{if(src&&im.isConnected)im.src=src;});}}else fillArtImgs(box);
-  $("#aeAdd").onclick = () => artFile.click();
+  const add = box.querySelector("#aeAdd");
+  add.onclick = () => artFile.click();
+  const actions = box.nextElementSibling;
+  if (actions?.matches(".material-editor-reference-actions")) {
+    add.classList.remove("ref-add");
+    actions.replaceChildren(add);
+  }
   bindAeSort(box);
   box.onclick = e => {
     if (Date.now() < (box._aeSortClickUntil || 0)) { e.preventDefault(); e.stopPropagation(); return; }
@@ -7236,7 +8399,8 @@ async function saveArtDraft(opt = {}) {
   const d = artDraft; if (!d) return;
   const tags = d.singleArtist ? uiSingleArtistTag(d.tags || d.name) : d.tags.trim();
   if (!tags) { toast(d.singleArtist ? "请输入一个画师名字或 artist: 标签" : "先填一下画师串"); $("#aeTags").focus(); return; }
-  let artistFields = {};
+  const storedClassification = materialEditorClassification("art", artById(d.id));
+  let artistFields = storedClassification ? { classification: storedClassification } : {};
   if (d.singleArtist) {
     const artistLink = (d.artistLink || "").trim();
     if (artistLink && !uiArtistLink(artistLink)) { toast("请填写完整的网页链接"); $("#aeArtistLink").focus(); return; }
@@ -7869,6 +9033,8 @@ async function saveRoleDraft(opt = {}) {
   const priorRole = r ? { ...r } : null;
   if (r) Object.assign(r, { name, prompt, neg: d.neg.trim(), note: d.note.trim(), previewCount:Math.min(4,Math.max(1,d.previewCount||1)), imgs: imgsOut });
   else { r = { id: "role" + uid(), name, prompt, neg: d.neg.trim(), note: d.note.trim(), previewCount:Math.min(4,Math.max(1,d.previewCount||1)), imgs: imgsOut, created: Date.now() }; roles.push(r); }
+  const classification=materialEditorClassification("char",r);
+  if(classification)r.classification=classification;
   Object.assign(r, uiHairSavedFields(d));
   if (saveRoles() === false) {
     if (priorRole) { for (const key of Object.keys(r)) delete r[key]; Object.assign(r, priorRole); }
@@ -7876,7 +9042,7 @@ async function saveRoleDraft(opt = {}) {
     throw new Error("角色没有保存成功，请检查浏览器存储空间");
   }
   artDraft = null; modalOnClose = null;
-  if (!opt.quiet) { libBack(openRoles); toast(`存好了「${esc(name)}」`); }
+  if(!opt.quiet){libBack(openRoles);toast(`存好了「${esc(name)}」`);}
 }
 // 带着一张图（或几张）新建角色
 async function roleNewWith(blobs, pre) {
@@ -10945,7 +12111,7 @@ const FEATS = [
   ["负面提示词 / 通用负面", "负面 不想要 uc negative 通用", "顶上功能区「素材」→「负面」", needChip("neg", "负面提示词要 NovelAI 接口")],
   ["常用负面（存几套，点一下填进去）", "常用负面 存负面 负面库 套用负面", "顶上功能区「素材」→「负面」→ 下面的「常用负面」", needChip("neg", "负面提示词要 NovelAI 接口")],
   ["步数 / CFG / 种子 / 采样器 / 模型", "步数 cfg 种子 seed 采样器 质量词 variety 模型 格式 审核 重试", "顶上功能区「开始」→「全部参数」", needChip("more", "")],
-  ["放参考图 / 图生图 / 角色参考", "参考图 图生图 垫图 角色参考 照着画 改图", "左边「参考图」→ 加图", () => { const b = $(".ref-add"); if (b) b.scrollIntoView({ block: "center", behavior: "smooth" }); return b; }],
+  ["放参考图 / 图生图 / 角色参考", "参考图 图生图 垫图 角色参考 照着画 改图", "左边「参考图」→ 加图", () => { const b = $("#aeAdd") || $(".ref-add"); if (b) b.scrollIntoView({ block: "center", behavior: "smooth" }); return b; }],
   ["开始画", "开始 画 生成 出图", "左边最下面", () => $("#genBtn")],
   ["下载原图", "下载 保存 原图", "图下面「下载原图」", imgAct("下载原图")],
   ["接着改这张图", "接着改 改图 修改 再改", "图下面「接着改」", imgAct("接着改")],
@@ -11797,7 +12963,7 @@ function uiMaterialCard(kind,r){
  const key=uiKey(kind,r.id),author=uiAuthorOf(key),label=UI_KINDS.find(k=>k[0]===kind)[1];
  const text=r.note||(kind==='prompt'?r.prompt:kind==='vibe'?vibeModels(r):'');
  const batch=uiState.page==='library'&&(kind==='prompt'?promptCatalogSession.batch:materialTagsSession.batch&&materialTagsSession.kind===kind),selected=batch&&(kind==='prompt'?promptCatalogSession.selected:materialTagsSession.selected).has(r.id);
- return '<article class="ui-card ui-surface glass'+(batch?' material-picking':'')+(selected?' material-picked':'')+'" data-ui-material="'+esc(key)+'"'+(batch?' tabindex="0" role="checkbox" aria-checked="'+!!selected+'" aria-label="选择 '+esc(r.name||label)+'"':'')+'>'+uiGalleryHTML(key)+'<div class="ui-material-title"><h3>'+esc(r.name||label)+'</h3>'+collectionFavoriteButton(kind,r)+'</div><div class="ui-card-top"><span>'+label+'</span>'+(author?'<button data-atelier-action="open-author" data-id="'+esc(author.id)+'">'+esc(author.name)+' ↗</button>':'')+'</div>'+(text?'<p>'+esc(text)+'</p>':'')+(kind!=='prompt'?materialTagsCardTags(kind,r)+materialTagsCardSelect(kind,r):'')+'<div class="ui-card-foot"><button class="gbtn" data-atelier-action="edit-material" data-key="'+esc(key)+'">编辑</button><button class="gbtn" data-atelier-action="use-material" data-key="'+esc(key)+'" title="用到画图">使用</button></div></article>';
+ return '<article class="ui-card ui-surface glass'+(batch?' material-picking':'')+(selected?' material-picked':'')+'" data-ui-material="'+esc(key)+'"'+(batch?' tabindex="0" role="checkbox" aria-checked="'+!!selected+'" aria-label="选择 '+esc(r.name||label)+'"':'')+'>'+uiGalleryHTML(key)+'<div class="ui-material-title"><h3>'+((kind==='art'||kind==='char')&&!batch?'<button type="button" class="material-title-button" data-material-details="'+esc(key)+'" title="查看详情">'+esc(r.name||label)+'</button>':esc(r.name||label))+'</h3>'+collectionFavoriteButton(kind,r)+'</div><div class="ui-card-top"><span>'+label+'</span>'+(author?'<button data-atelier-action="open-author" data-id="'+esc(author.id)+'">'+esc(author.name)+' ↗</button>':'')+'</div>'+(text?'<p>'+esc(text)+'</p>':'')+(kind!=='prompt'?materialTagsCardTags(kind,r)+materialTagsCardSelect(kind,r):'')+'<div class="ui-card-foot"><button class="gbtn" data-atelier-action="edit-material" data-key="'+esc(key)+'">编辑</button><button class="gbtn" data-atelier-action="use-material" data-key="'+esc(key)+'" title="用到画图">使用</button></div></article>';
 }
 function uiRenderLibrary(){
   const kind=uiState.kind,records=collectionOrderRecords(uiRecords(kind),'library',kind),state=collectionState('library',kind),q=state.query.trim().toLowerCase();uiState.query=state.query;
@@ -11857,16 +13023,26 @@ function uiOpenAuthorVibeImport(){
 }
 function uiNewMaterial(kind=uiState.kind){if(kind==='prompt')uiEditPrompt();else if(kind==='artist')openArtEdit(null,{singleArtist:true,name:'',tags:'',neg:'',note:'',imgs:[],gone:[],artistWeight:1});else if(kind==='art')openArtEdit();else if(kind==='char')openRoleEdit();else if(uiState.page==='authors'&&uiState.author)uiOpenAuthorVibeImport();else {uiImportAuthor=null;uiOpenAuthorVibeImport();}}
 function uiClassify(){const items=collectionAuthorItems(uiAllRecords(),'classify','all');openModal(mHead('按作者整理','Author categories')+'<div class="m-body"><label class="ui-choice-label">放进哪位作者的收纳箱<select class="field" id="uiClassifyAuthor">'+uiAuthorSelect(uiState.author||'')+'</select></label><p class="ui-note" style="margin:12px 0">勾选要调整的素材。选择「不分配作者」只移出分类，不删除素材。</p><div id="uiClassifyList">'+items.map(m=>'<label class="im-row" style="display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--border)"><input type="checkbox" value="'+esc(m.key)+'"><span>'+esc(m.record.name)+'<small class="ui-note"> · '+UI_KINDS.find(k=>k[0]===m.kind)[1]+' · '+esc(uiAuthorOf(m.key)?.name||'未分配')+'</small></span></label>').join('')+'</div></div><div class="m-foot" data-align-groups><button class="gbtn" onclick="closeModal()">取消</button><button class="gbtn solid" id="uiClassifySave">保存分类</button></div>',{wide:true});$('#uiClassifySave').onclick=()=>{const ids=$$('#uiClassifyList input:checked').map(i=>i.value);if(!ids.length){toast('先选要整理的素材');return;}const old={...uiLinks},id=$('#uiClassifyAuthor').value;ids.forEach(key=>{if(id)uiLinks[key]=id;else delete uiLinks[key];});if(!uiSaveLinks()){uiLinks=old;return;}closeModal();uiRefreshPage();toast('已调整 '+ids.length+' 份素材，内容保留');};}
-function uiEditPrompt(id,fromCurrent=false,sourceDraft=null){draftCareFlush();const r=uiPrompts.find(p=>p.id===id),origin=uiAuthorEditorContext(),draftId=r?.id||'prompt-'+uid(),draftKey='prompt:'+draftId,libraryOrigin=uiState.page==='library'?{scroll:scrollY,shown:uiLibraryView?.shown||30}:null,editorEpoch=++promptCatalogSession.editorEpoch;const albumBefore=structuredClone(uiAlbum(draftKey));promptCatalogSession.stages.set(draftKey,{assets:new Map(),original:albumBefore});openModal(mHead(r?'编辑提示词':'收一段提示词','Prompt')+'<div class="m-body"><div id="pcEditorGallery">'+uiPromptGalleryHTML(draftKey)+'</div><label class="ui-choice-label">名字<input class="field" id="uiPromptName" maxlength="80" value="'+esc(r?.name||sourceDraft?.name||'')+'"></label><label class="ui-choice-label">提示词<textarea class="field" id="uiPromptText" rows="7" spellcheck="false">'+esc(r?.prompt||sourceDraft?.prompt||(fromCurrent?P.prompt:''))+'</textarea></label><label class="ui-choice-label">备注<textarea class="field" id="uiPromptNote" rows="2">'+esc(r?.note||sourceDraft?.note||'')+'</textarea></label>'+((sourceDraft||r?.neg!==undefined)?'<label class="ui-choice-label">配套负面（随素材保存）<textarea class="field" id="uiPromptNeg" rows="3">'+esc(r?.neg??sourceDraft?.neg??'')+'</textarea></label>':'')+(sourceDraft?.blob?'<label class="row material-choice"><input type="checkbox" id="uiPromptAttachSource" checked>把原图加入提示词例图</label>':'')+'<label class="ui-choice-label">作者分类<select class="field" id="uiPromptAuthor">'+uiAuthorSelect(r?uiLinks[uiKey('prompt',r.id)]:(uiState.page==='authors'?uiState.author:''))+'</select></label>'+promptCatalogEditorFields(r||sourceDraft)+'</div><div class="m-foot" data-align-groups>'+(r?'<button class="gbtn danger" id="uiPromptDelete" style="margin-right:auto">删除提示词</button>':'')+'<button class="gbtn" onclick="closeModal()">取消</button><button class="gbtn solid" id="uiPromptSave">存好</button></div>',{wide:true});$('#mBox').classList.add('pc-prompt-editor');uiPromptGalleryBind(draftKey);if(libraryOrigin){promptCatalogSession.shown=libraryOrigin.shown;promptCatalogSession.scroll=libraryOrigin.scroll;}modalOnClose=()=>{if(artDraft?.kind==='prompt'&&artDraft.promptKey===draftKey){for(const i of artDraft.imgs)if(i.isNew&&i.url)URL.revokeObjectURL(i.url);artDraft=null;}if(promptCatalogSession.editorEpoch===editorEpoch)promptCatalogSession.editorEpoch++;promptCatalogDropDraft(draftKey);if(libraryOrigin)requestAnimationFrame(()=>scrollTo(0,libraryOrigin.scroll));};$('#uiPromptSave').onclick=async()=>{const button=$('#uiPromptSave');if(button.disabled||uiGalleryBusy||promptCatalogSession.saveActive){toast('图片正在读取，请稍等');return;}const prompt=$('#uiPromptText').value.trim();if(!prompt){toast('先填提示词');return;}const author=$('#uiPromptAuthor').value;const p=r?{...r}:{id:draftId,created:Date.now()};p.classification=promptCatalogReadEditor();Object.assign(p,{name:$('#uiPromptName').value.trim()||prompt.slice(0,24),prompt,note:$('#uiPromptNote').value.trim()});if($('#uiPromptNeg'))p.neg=$('#uiPromptNeg').value.trim();let preview=null;if(sourceDraft?.blob&&$('#uiPromptAttachSource')?.checked){button.disabled=true;try{preview=await materialPreparePromptPreview(p,sourceDraft.blob);}catch(error){button.disabled=false;toast('例图未能读取，草稿已保留：'+esc(error.message||String(error)));return;}if(!button.isConnected||!$('#modal').classList.contains('open')||promptCatalogSession.editorEpoch!==editorEpoch)return;}const old=uiPrompts;uiPrompts=r?uiPrompts.map(x=>x.id===r.id?p:x):[p,...uiPrompts.filter(x=>x.id!==p.id)];if(!uiSavePrompts()){uiPrompts=old;button.disabled=false;toast('提示词没有保存成功，草稿已保留');return;}if(preview){try{const stage=promptCatalogSession.stages.get(draftKey);if(stage){if(!stage.sourcePreview){const item={...preview.album.items[0]};promptCatalogStageAsset(draftKey,item,preview.asset);uiAlbum(draftKey).items.push(item);stage.sourcePreview=true;}}else await materialCommitPromptPreview(preview);}catch(error){const partial=uiPrompts;uiPrompts=old;const restored=uiSavePrompts();if(!restored)uiPrompts=partial;button.disabled=false;toast(restored?'例图没有保存成功，草稿已保留，请重试':'文字已保存，但例图未完成；请保留当前页面');return;}}{promptCatalogSession.saveActive=true;button.disabled=true;try{await promptCatalogCommitDraft(draftKey);}catch(error){const partial=uiPrompts;uiPrompts=old;if(!uiSavePrompts())uiPrompts=partial;button.disabled=false;toast('预览图未保存：'+esc(error.message||String(error)));return;}finally{promptCatalogSession.saveActive=false;}}uiFinishEditor('prompt',p.id,author,origin);closeModal();if(libraryOrigin){promptCatalogSession.shown=libraryOrigin.shown;uiRenderLibrary();scrollTo(0,libraryOrigin.scroll);}if(uiState.page==='draw'){toast('已存进提示词库');}else uiRefreshPage();};if(r)$('#uiPromptDelete').onclick=()=>recycleDeleteMaterial('prompt',id);draftCareMount('prompt',id,draftKey);}
+function uiEditPrompt(id,fromCurrent=false,sourceDraft=null){draftCareFlush();const r=uiPrompts.find(p=>p.id===id),origin=uiAuthorEditorContext(),draftId=r?.id||'prompt-'+uid(),draftKey='prompt:'+draftId,libraryOrigin=uiState.page==='library'?{scroll:scrollY,shown:uiLibraryView?.shown||30}:null,editorEpoch=++promptCatalogSession.editorEpoch;const albumBefore=structuredClone(uiAlbum(draftKey));promptCatalogSession.stages.set(draftKey,{assets:new Map(),original:albumBefore});openModal(mHead(r?'编辑提示词':'收一段提示词','Prompt')+'<div class="m-body"><div id="pcEditorGallery">'+uiPromptGalleryHTML(draftKey)+'</div><label class="ui-choice-label">名字<input class="field" id="uiPromptName" maxlength="80" value="'+esc(r?.name||sourceDraft?.name||'')+'"></label><label class="ui-choice-label">提示词<textarea class="field" id="uiPromptText" rows="7" spellcheck="false">'+esc(r?.prompt||sourceDraft?.prompt||(fromCurrent?P.prompt:''))+'</textarea></label><label class="ui-choice-label">备注<textarea class="field" id="uiPromptNote" rows="2">'+esc(r?.note||sourceDraft?.note||'')+'</textarea></label>'+('<label class="ui-choice-label">负面提示词<textarea class="field" id="uiPromptNeg" rows="2">'+esc(r?.neg??sourceDraft?.neg??'')+'</textarea></label>')+(sourceDraft?.blob?'<label class="row material-choice"><input type="checkbox" id="uiPromptAttachSource" checked>把原图加入提示词例图</label>':'')+'<label class="ui-choice-label">作者分类<select class="field" id="uiPromptAuthor">'+uiAuthorSelect(r?uiLinks[uiKey('prompt',r.id)]:(uiState.page==='authors'?uiState.author:''))+'</select></label>'+promptCatalogEditorFields(r||sourceDraft)+'</div><div class="m-foot" data-align-groups>'+(r?'<button class="gbtn danger" id="uiPromptDelete" style="margin-right:auto">删除提示词</button>':'')+'<button class="gbtn" onclick="closeModal()">取消</button><button class="gbtn solid" id="uiPromptSave">存好</button></div>',{wide:true});$('#mBox').classList.add('pc-prompt-editor');uiPromptGalleryBind(draftKey);if(libraryOrigin){promptCatalogSession.shown=libraryOrigin.shown;promptCatalogSession.scroll=libraryOrigin.scroll;}modalOnClose=()=>{if(artDraft?.kind==='prompt'&&artDraft.promptKey===draftKey){for(const i of artDraft.imgs)if(i.isNew&&i.url)URL.revokeObjectURL(i.url);artDraft=null;}if(promptCatalogSession.editorEpoch===editorEpoch)promptCatalogSession.editorEpoch++;promptCatalogDropDraft(draftKey);if(libraryOrigin)requestAnimationFrame(()=>scrollTo(0,libraryOrigin.scroll));};$('#uiPromptSave').onclick=async()=>{const button=$('#uiPromptSave');if(button.disabled||uiGalleryBusy||promptCatalogSession.saveActive){toast('图片正在读取，请稍等');return;}const prompt=$('#uiPromptText').value.trim();if(!prompt){toast('先填提示词');return;}const author=$('#uiPromptAuthor').value;const p=r?{...r}:{id:draftId,created:Date.now()};p.classification=promptCatalogReadEditor();Object.assign(p,{name:$('#uiPromptName').value.trim()||prompt.slice(0,24),prompt,note:$('#uiPromptNote').value.trim()});if($('#uiPromptNeg'))p.neg=$('#uiPromptNeg').value.trim();let preview=null;if(sourceDraft?.blob&&$('#uiPromptAttachSource')?.checked){button.disabled=true;try{preview=await materialPreparePromptPreview(p,sourceDraft.blob);}catch(error){button.disabled=false;toast('例图未能读取，草稿已保留：'+esc(error.message||String(error)));return;}if(!button.isConnected||!$('#modal').classList.contains('open')||promptCatalogSession.editorEpoch!==editorEpoch)return;}const old=uiPrompts;uiPrompts=r?uiPrompts.map(x=>x.id===r.id?p:x):[p,...uiPrompts.filter(x=>x.id!==p.id)];if(!uiSavePrompts()){uiPrompts=old;button.disabled=false;toast('提示词没有保存成功，草稿已保留');return;}if(preview){try{const stage=promptCatalogSession.stages.get(draftKey);if(stage){if(!stage.sourcePreview){const item={...preview.album.items[0]};promptCatalogStageAsset(draftKey,item,preview.asset);uiAlbum(draftKey).items.push(item);stage.sourcePreview=true;}}else await materialCommitPromptPreview(preview);}catch(error){const partial=uiPrompts;uiPrompts=old;const restored=uiSavePrompts();if(!restored)uiPrompts=partial;button.disabled=false;toast(restored?'例图没有保存成功，草稿已保留，请重试':'文字已保存，但例图未完成；请保留当前页面');return;}}{promptCatalogSession.saveActive=true;button.disabled=true;try{await promptCatalogCommitDraft(draftKey);}catch(error){const partial=uiPrompts;uiPrompts=old;if(!uiSavePrompts())uiPrompts=partial;button.disabled=false;toast('预览图未保存：'+esc(error.message||String(error)));return;}finally{promptCatalogSession.saveActive=false;}}uiFinishEditor('prompt',p.id,author,origin);closeModal();if(libraryOrigin){promptCatalogSession.shown=libraryOrigin.shown;uiRenderLibrary();scrollTo(0,libraryOrigin.scroll);}if(uiState.page==='draw'){toast('已存进提示词库');}else uiRefreshPage();};if(r)$('#uiPromptDelete').onclick=()=>recycleDeleteMaterial('prompt',id);materialEditorOpenPrompt();draftCareMount('prompt',id,draftKey);}
 
-function uiEditMaterial(key){const r=uiRecord(key);if(!r)return;const kind=key.split(':')[0];if(kind==='prompt')uiEditPrompt(r.id);else if(kind==='art'){if(r.singleArtist)openArtEdit(r.id);else openArtView(r.id);}else if(kind==='char')openRoleView(r.id);else uiVibeDetails(r.id);
- // L3：素材详情里加标签区。详情弹窗可能晚一点才画出来，最多等 1 秒。
- if(r.singleArtist)return;
- materialTagsContext={kind,id:r.id};let n=0;const tick=()=>{materialTagsDecorateModal();if(!$('#modal.open .mt-editor')&&++n<20)setTimeout(tick,50);};if(kind!=='prompt')setTimeout(tick,0);
- // T3：提示词、画师串、角色的详情里加「中文对照」。
- let m=0;const tt=()=>{if(kind!=='vibe')tagTranslateDecorateModal(kind,r.id);if(kind!=='vibe'&&!$('#modal.open .tt-detail')&&++m<20)setTimeout(tt,50);};setTimeout(tt,0);}
+function uiEditMaterial(key){
+ const record=uiRecord(key);
+ if(record)materialEditorOpenDirect(key.split(':')[0],record);
+}
+function uiViewMaterial(key){
+ const r=uiRecord(key),kind=key.split(':')[0];
+ if(!r||!['art','char'].includes(kind))return;
+ if(kind==='art')openArtView(r.id);else openRoleView(r.id);
+ tagTranslateDecorateModal(kind,r.id);
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-material-details]');
+ if(button)uiViewMaterial(button.dataset.materialDetails);
+});
 function uiUseMaterial(key){const careBefore=JSON.stringify(P);const r=uiRecord(key);if(!r)return;const kind=key.split(':')[0];if(kind==='prompt'){P.recipePromptId=r.id;P.prompt=r.prompt;saveP();renderLeft();toast('提示词已放到画图');}else if(kind==='art'){if(r.singleArtist){uiGo('string');uiQuickAppendArtist(r,r.artistWeight??1);return;}if(!curApi()){toast('先连接 NovelAI 接口，再使用画师串');openApis();return;}useArtist(r.id);}else if(kind==='vibe'){if(!curApi()||!CAPS[famOf(curApi())].nai){toast('Vibe 要搭配 NovelAI 接口');return;}toggleVibe(r.id);}else{if(typeof roleCanChar==='function'&&roleCanChar())roleToChar(r.id);else roleToPrompt(r.id);}uiSetPage('draw');scrollTo(0,0);navigationCareUndo(careBefore,JSON.stringify(P),({prompt:'已替换当前提示词',art:'已更换当前画师串',vibe:'已调整当前 Vibe 选择',char:'已使用角色'})[kind]||'已使用素材');}
-function uiVibeDetails(id){const v=vibeById(id);if(!v)return;openModal(mHead(esc(v.name),'Vibe')+'<div class="m-body">'+uiGalleryHTML('vibe:'+id)+'<p class="ui-note">'+esc(vibeModels(v))+(v.image?' · 原图保留':' · 导入编码保留')+'</p><p class="ui-note">预览图只方便查看，不会替换生成时使用的 Vibe 原图或编码。</p><label class="ui-choice-label">名字<input class="field" id="uiVibeName" value="'+esc(v.name)+'"></label><label class="ui-choice-label">作者分类<select class="field" id="uiVibeAuthor">'+uiAuthorSelect(uiLinks['vibe:'+id])+'</select></label><div class="btns" style="margin-top:18px"><button class="gbtn" onclick="exportVibe(\''+id+'\')">导出 .naiv4vibe</button><button class="gbtn" onclick="vibeCoverPick(\''+id+'\')">更换原有识别封面</button><button class="gbtn danger" onclick="delVibe(\''+id+'\')">删除 Vibe</button></div></div><div class="m-foot" data-align-groups><button class="gbtn" onclick="closeModal()">关闭</button><button class="gbtn solid" id="uiVibeSave">保存资料</button></div>',{wide:true});$('#uiVibeSave').onclick=async()=>{const name=$('#uiVibeName').value.trim();if(!name){toast('先填名字');return;}v.name=name;const author=$('#uiVibeAuthor').value;await collectionSaveVibeRecords(vibes);uiFinishEditor('vibe',id,author);closeModal();uiRefreshPage();toast('Vibe 资料已保存');};uiGalleryHydrate();}
+function uiVibeDetails(id){const v=vibeById(id);if(!v)return;openModal(mHead(esc(v.name),'Vibe')+'<div class="m-body">'+uiGalleryHTML('vibe:'+id)+'<p class="ui-note">'+esc(vibeModels(v))+(v.image?' · 原图保留':' · 导入编码保留')+'</p><p class="ui-note">预览图只方便查看，不会替换生成时使用的 Vibe 原图或编码。</p><label class="ui-choice-label">名字<input class="field" id="uiVibeName" value="'+esc(v.name)+'"></label><label class="ui-choice-label">作者分类<select class="field" id="uiVibeAuthor">'+uiAuthorSelect(uiLinks['vibe:'+id])+'</select></label><div class="btns" style="margin-top:18px"><button class="gbtn" onclick="exportVibe(\''+id+'\')">导出 .naiv4vibe</button><button class="gbtn" onclick="vibeCoverPick(\''+id+'\')">更换原有识别封面</button><button class="gbtn danger" onclick="delVibe(\''+id+'\')">删除 Vibe</button></div></div><div class="m-foot" data-align-groups><button class="gbtn" onclick="closeModal()">关闭</button><button class="gbtn solid" id="uiVibeSave">保存资料</button></div>',{wide:true});$('#uiVibeSave').onclick=async()=>{const name=$('#uiVibeName').value.trim();if(!name){toast('先填名字');return;}const previous={...v},author=$('#uiVibeAuthor').value,classification=materialEditorClassification('vibe',v);
+ v.name=name;if(classification)v.classification=classification;
+ try{await collectionSaveVibeRecords(vibes);}catch(error){for(const key of Object.keys(v))delete v[key];Object.assign(v,previous);toast('Vibe 资料未保存');return;}uiFinishEditor('vibe',id,author);closeModal();uiRefreshPage();toast('Vibe 资料已保存');};uiGalleryHydrate();}
 function uiRefreshPage(){if(!uiBooted)return;if(uiState.page==='authors')uiRenderAuthors();if(uiState.page==='library')uiRenderLibrary();uiCompose();uiStringRefreshQuality();uiScheduleLayout();}
 const UI_MORE_ITEMS=[['apis','10-05','生图接口','地址、密钥、模型和连接测试'],['tapis','02-02','文字接口与助手','配置写词、改词和看图的文字模型'],['backup','04-07','备份与恢复','导出资料、恢复备份和换设备'],['files','04-06','存到文件夹','自动保存、命名和补存'],['help','04-05','说明书','按主题查步骤与常见问题']];
 function uiMoreItemsHTML(){return UI_MORE_ITEMS.map(([action,ic,name,note])=>'<button type="button" class="gbtn uq-menu-item" data-atelier-action="setting" data-action="'+action+'">'+uiIcon(ic)+'<span>'+name+'<small>'+note+'</small></span></button>').join('');}
@@ -11948,9 +13124,9 @@ async function uiBoot(){
   renderFoot=(...args)=>{const r=uiLegacy.renderFoot(...args);uiScheduleLayout();return r;};
   renderTheme=(...args)=>{const r=uiLegacy.renderTheme(...args);uiDecorateTheme();return r;};
   applyTune=(...args)=>{const r=uiLegacy.applyTune(...args);uiApplyTheme();return r;};
-  openArtEdit=(id,draft)=>{draftCareFlush();uiLegacy.openArtEdit(id,draft);if(artDraft?.singleArtist)uiDecorateSingleArtist(artById(id));else uiAttachEditor('art',id);draftCareMount('art',id||draft?.id);};openRoleEdit=(id,pre,draft)=>{draftCareFlush();uiLegacy.openRoleEdit(id,pre,draft);uiAttachEditor('char',id);draftCareMount('char',id||draft?.id);};
-  saveArtDraft=async(...args)=>{const d=artDraft,author=d?.uiAuthor??uiLinks['art:'+d?.id],origin=d?.uiReturn;let r;try{r=await uiLegacy.saveArtDraft(...(origin||d?.singleArtist?[{...args[0],quiet:true}]:args));}catch(e){toast('没有保存成功，请检查存储空间后重试');return;}if(r){await uiSyncLegacy(r.singleArtist?'artist':'art',r.id);if((origin||d?.singleArtist)&&!args[0]?.quiet){closeModal();renderParams();toast(d?.singleArtist?'画师已保存':'画师串存好了');}uiFinishEditor('art',r.id,author,origin);}return r;};
-  saveRoleDraft=async(...args)=>{const d=artDraft,author=d?.uiAuthor??uiLinks['char:'+d?.id],origin=d?.uiReturn,before=new Set(roles.map(r=>r.id));try{await uiLegacy.saveRoleDraft(...(origin?[{quiet:true}]:args));}catch(e){toast('没有保存成功，请检查存储空间后重试');return;}if(d&&!artDraft){const r=d.id?roleById(d.id):roles.find(r=>!before.has(r.id));if(r){await uiSyncLegacy('char',r.id);if(origin){closeModal();renderParams();toast('角色存好了');}uiFinishEditor('char',r.id,author,origin);}}};
+  openArtEdit=(id,draft)=>{draftCareFlush();uiLegacy.openArtEdit(id,draft);if(artDraft?.singleArtist)uiDecorateSingleArtist(artById(id));else {uiAttachEditor('art',id);materialEditorOpenArt('art',artById(id));}draftCareMount('art',id||draft?.id);};openRoleEdit=(id,pre,draft)=>{draftCareFlush();uiLegacy.openRoleEdit(id,pre,draft);uiAttachEditor('char',id);materialEditorOpenArt('char',roleById(id));draftCareMount('char',id||draft?.id);};
+  saveArtDraft=async(...args)=>{const d=artDraft,author=d?.uiAuthor??uiLinks['art:'+d?.id],origin=d?.uiReturn,editorOrigin=d?.materialEditorOrigin;let r;try{r=await uiLegacy.saveArtDraft(...(origin||editorOrigin||d?.singleArtist?[{...args[0],quiet:true}]:args));}catch(e){toast('没有保存成功，请检查存储空间后重试');return;}if(r){await uiSyncLegacy(r.singleArtist?'artist':'art',r.id);if((origin||editorOrigin||d?.singleArtist)&&!args[0]?.quiet){closeModal();renderParams();toast(d?.singleArtist?'画师已保存':'画师串存好了');}uiFinishEditor('art',r.id,author,origin);materialEditorRestore(editorOrigin);}return r;};
+  saveRoleDraft=async(...args)=>{const d=artDraft,author=d?.uiAuthor??uiLinks['char:'+d?.id],origin=d?.uiReturn,editorOrigin=d?.materialEditorOrigin,before=new Set(roles.map(r=>r.id));try{await uiLegacy.saveRoleDraft(...(origin||editorOrigin?[{quiet:true}]:args));}catch(e){toast('没有保存成功，请检查存储空间后重试');return;}if(d&&!artDraft){const r=d.id?roleById(d.id):roles.find(r=>!before.has(r.id));if(r){await uiSyncLegacy('char',r.id);if(origin||editorOrigin){closeModal();renderParams();toast('角色存好了');}uiFinishEditor('char',r.id,author,origin);materialEditorRestore(editorOrigin);}}};
   for(const fn of ['importVibeFiles','recToVibe']){const original=fn==='importVibeFiles'?importVibeFiles:recToVibe;const wrap=async(...args)=>{const ids=new Set(vibes.map(v=>v.id)),author=uiImportAuthor,origin=author?uiAuthorEditorContext():null;const result=await original(...args);const added=vibes.filter(v=>!ids.has(v.id));if(author&&added.length){added.forEach(v=>uiLinks['vibe:'+v.id]=author);uiSaveLinks();uiImportAuthor=null;closeModal();uiReturnToAuthor(origin,'vibe',added[0].id);}else uiRefreshPage();return result;};if(fn==='importVibeFiles')importVibeFiles=wrap;else recToVibe=wrap;}
   uiAddFindEntries();uiApplyTheme();renderLeft();renderView();renderStrip();uiHydrate();document.documentElement.dataset.uiReady='true';
 }
@@ -11985,9 +13161,44 @@ async function uiSyncLegacy(kind,id){
 function uiEnhanceDraft(){
  const d=artDraft,box=$('#aeImgs');if(!d||!box)return;
  d.previewCount=d.previewCount||uiRecord((d.kind==='role'?'char:':d.kind==='prompt'?'prompt:':'art:')+d.id)?.previewCount||(d.kind==='role'?1:2);const old=$('#uiDraftOptions');if(old)old.remove();
- const opt=document.createElement('div');opt.id='uiDraftOptions';opt.className='ui-gallery-toolbar';opt.innerHTML=(d.singleArtist?'':'<label>这次添加为<select id="uiDraftSource"><option value="author">作者示例</option><option value="mine">我的效果</option></select></label>')+'<label>卡片展示<select id="uiDraftCount">'+[1,2,3,4].map(n=>'<option value="'+n+'">'+n+' 张</option>').join('')+'</select></label>';
- box.before(opt);const source=$('#uiDraftSource');if(source)source.value=d.uiSource||'author';$('#uiDraftCount').value=d.previewCount||uiRecord((d.kind==='role'?'char:':'art:')+d.id)?.previewCount||(d.kind==='role'?1:2);
- if(source)source.onchange=e=>d.uiSource=e.target.value;$('#uiDraftCount').onchange=e=>{d.previewCount=+e.target.value;drawAeImgs();draftCareSchedule();};
+ const opt = document.createElement('div');
+ opt.id = 'uiDraftOptions';
+ opt.className = 'ui-gallery-toolbar';
+ const sourceHTML = d.singleArtist ? '' : true ?
+  '<div class="material-editor-source"><span id="uiDraftSourceLabel">这次添加为</span><div class="seg" id="uiDraftSource" role="group" aria-labelledby="uiDraftSourceLabel"><button type="button" class="seg-btn" data-draft-source="author">作者示例</button><button type="button" class="seg-btn" data-draft-source="mine">我的效果</button></div></div>' :
+  '<label>这次添加为<select id="uiDraftSource"><option value="author">作者示例</option><option value="mine">我的效果</option></select></label>';
+ opt.innerHTML = sourceHTML + '<div class="material-editor-source"><span id="uiDraftCountLabel">卡片展示</span><div class="seg" id="uiDraftCountSeg" role="group" aria-labelledby="uiDraftCountLabel">' +
+  [1,2,3,4].map(n=>'<button type="button" class="seg-btn" data-draft-count="'+n+'">'+n+' 张</button>').join('') + '</div><select id="uiDraftCount" hidden aria-hidden="true" tabindex="-1">' +
+  [1,2,3,4].map(n=>'<option value="'+n+'">'+n+' 张</option>').join('') + '</select></div>';
+ box.before(opt);
+ const source = $('#uiDraftSource'), count = $('#uiDraftCount');
+ if (source?.matches('select')) {
+  source.value = d.uiSource || 'author';
+  source.onchange = e => { d.uiSource = e.target.value; };
+ } else if (source) {
+  const renderSelection = () => {
+   for (const button of source.querySelectorAll('button')) {
+    const selected = button.dataset.draftSource === (d.uiSource || 'author');
+    button.classList.toggle('on', selected);
+    button.setAttribute('aria-pressed', String(selected));
+   }
+  };
+  renderSelection();
+  source.onclick = e => {
+   const button = e.target.closest('button[data-draft-source]');
+   if (!button) return;
+   d.uiSource = button.dataset.draftSource;
+   renderSelection();
+  };
+ }
+ count.value = d.previewCount || uiRecord((d.kind==='role'?'char:':'art:')+d.id)?.previewCount || (d.kind==='role'?1:2);
+ count.onchange = e => { d.previewCount = +e.target.value; drawAeImgs(); draftCareSchedule(); };
+ const countSeg = $('#uiDraftCountSeg');
+ if (countSeg) {
+  const paintCount = () => { for (const button of countSeg.querySelectorAll('button')) { const on = +button.dataset.draftCount === +count.value; button.classList.toggle('on', on); button.setAttribute('aria-pressed', String(on)); } };
+  paintCount();
+  countSeg.onclick = e => { const button = e.target.closest('button[data-draft-count]'); if (!button) return; count.value = button.dataset.draftCount; count.dispatchEvent(new Event('change')); paintCount(); };
+ }
  $$('.ref[data-aei]',box).forEach((el,n)=>{const i=d.imgs[n];el.insertAdjacentHTML('beforeend',(d.singleArtist?'':'<select class="ui-draft-source" aria-label="图片来源"><option value="author">作者示例</option><option value="mine">我的效果</option></select>')+'<button class="mini ui-draft-replace">更换</button>');const select=el.querySelector('.ui-draft-source');if(select){select.value=i.source||'author';select.onchange=e=>{i.source=e.target.value;};select.onclick=e=>e.stopPropagation();}el.querySelector('.ui-draft-replace').onclick=e=>{e.stopPropagation();aeChooseReplacement(i.id);};});
 }
 
@@ -12451,7 +13662,7 @@ function uiQuickCard(kind,r){
  const link=compose&&uiArtistLink(r.artistLink),append=kind==='prompt'&&uiPromptMode==='string';
  const text=kind==='vibe'?(vibeIsBundle(r)?vibeBundleModels(r):r.note):'';
  return '<article class="uq-card'+(on?' selected':'')+'" data-uq-card="'+esc(key)+'">'+uiQuickPicture(key)+
-  '<div class="uq-card-info"><div class="uq-card-heading"><strong title="'+esc(r.name||'未命名')+'">'+esc(r.name||'未命名')+'</strong>'+collectionFavoriteButton(compose?'artist':kind,r)+'</div>'+
+  '<div class="uq-card-info"><div class="uq-card-heading"><strong title="'+esc(r.name||'未命名')+'">'+esc(r.name||'未命名')+'</strong>'+collectionFavoriteButton(compose?'artist':kind,r)+collectionQuickDeleteButton(compose?'artist':kind,r)+'</div>'+
   (author?'<span class="uq-author">'+esc(author.name)+'</span>':'')+(link?'<a class="mini uq-artist-link" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">链接 ↗</a>':'')+
   (text?'<p title="'+esc(text)+'">'+esc(text)+'</p>':'')+
   (!usable?'<span class="uq-warning">'+esc(vibeWhy(r,curApi().model))+'</span>':'')+
@@ -13237,10 +14448,8 @@ function uiQuickEditMaterial(kind,id){
 }
 function uiQuickEditorAttach(kind,id,state){
  const draft=artDraft;if(!draft||!state)return;draft.uiQuickReturn=state;
- const notice=document.createElement('p');notice.id='uiQuickEditorNotice';notice.className='ui-note ui-quick-editor-note';
- const role=kind==='char'?roleById(id):null,name=role?uiRoleHairList(role).find(h=>h.id===uiHairActiveId(role))?.name:'';
- notice.textContent=role?'正在编辑素材库「'+role.name+'」的「'+(name||'默认发型')+'」方案；点「存好」同步保存。只改本次角色请用工作台下方的本次输入区。':'正在编辑素材库画师串；点「存好」保存原素材，当前使用这串时同步生效。';
- if(!draft.singleArtist)$('#artEd').prepend(notice);$('#aeOk').setAttribute('title','保存到素材库并返回工作台');
+ $('#mBox').classList.add('quick-material-editor');
+ $('#aeOk').setAttribute('title','保存到素材库并返回工作台');
  const cleanup=modalOnClose;
  modalOnClose=()=>{if(cleanup)cleanup();uiQuickEditorReturn(state);};
  $('#aeNo').onclick=()=>closeModal();
@@ -13263,7 +14472,7 @@ uiBoot=async function(){
 
 // 画师助手返回时会新建编辑草稿，恢复进入前的工作台上下文。
 const uiQuickAeChatEditor=aeChatEditor;
-aeChatEditor=function(...args){const state=asArt?.draft?.uiQuickReturn;const result=uiQuickAeChatEditor(...args);if(state&&artDraft&&!$('#uiQuickEditorNotice'))uiQuickEditorAttach('art',artDraft.id,state);return result;};
+aeChatEditor=function(...args){const state=asArt?.draft?.uiQuickReturn;const result=uiQuickAeChatEditor(...args);if(state&&artDraft&&!$('#mBox').classList.contains('quick-material-editor'))uiQuickEditorAttach('art',artDraft.id,state);return result;};
 
 /*【代码地图】功能区：说明书、更新弹窗与网页版｜管：说明书阅读器：目录和正文分栏｜包装了：openHelp｜详见 代码地图.md */
 /* 说明书阅读器：数据仍来自MANUAL，目录和正文分区，按主题单章阅读。 */
@@ -13670,6 +14879,31 @@ function collectionFilterSummary(kind,state=collectionState('library',kind)){
  const parts=[];if(state.query?.trim())parts.push('搜索“'+state.query.trim()+'”');if(state.onlyFavorites)parts.push('只看收藏');if(state.author)parts.push('作者：'+(state.author==='none'?'未分配':uiFindAuthor(state.author)?.name||'已移除的作者'));if(state.onlySelected)parts.push('只看已选');if(Object.values(state.tagFilter||{}).some(v=>Array.isArray(v)&&v.length))parts.push('已选标签');return parts.length?'当前筛选：'+parts.join(' · '):'当前显示全部素材';
 }
 function collectionExplainFilters(kind){const count=$('[data-collection-count="library"]');if(!count)return;let row=$('#careFilterExplanation');if(!row){row=document.createElement('p');row.id='careFilterExplanation';row.className='hint';row.setAttribute('role','status');count.closest('.lib-head,.pc-toolbar,.ui-toolbar')?.after(row);}const text=collectionFilterSummary(kind);row.textContent=text;row.hidden=text==='当前显示全部素材';}
+
+// 画图页面卡片的删除按钮（小红色垃圾桶图标）
+function collectionQuickDeleteButton(kind,r){
+ return '<button type="button" class="collection-delete" data-collection-del="'+esc(r.id)+'" data-collection-kind="'+kind+'" aria-label="删除 '+esc(r.name||'未命名')+'" title="删除">'+icon('trash')+'</button>';
+}
+
+// 画图页面删除按钮点击事件
+document.addEventListener('click',e=>{
+ const delBtn=e.target.closest('[data-collection-del]');
+ if(!delBtn)return;
+ e.stopPropagation();
+ const kind=delBtn.dataset.collectionKind;
+ const id=delBtn.dataset.collectionDel;
+ const record=(kind==='prompt'?prompts:kind==='char'?roles:kind==='art'?artists:kind==='artist'?artists:vibes).find(r=>r.id===id);
+ if(!record)return;
+ 
+ // 确认删除
+ if(!confirm('确定要删除「'+(record.name||'未命名')+'」吗？\n\n删除后可以在回收站恢复。'))return;
+ 
+ // 执行删除
+ if(kind==='prompt')recycleDeleteMaterial('prompt',id);
+ else if(kind==='char')delRole(id);
+ else if(kind==='art'||kind==='artist')delArtist(id);
+ else if(kind==='vibe')delVibe(id);
+});
 
 /*【代码地图】功能区：画图页与快捷工作台｜管：切换接口时带上当前作画草稿｜包装了：renderParams｜详见 代码地图.md */
 /* Only explicit site switching carries the current drawing draft. */
@@ -14387,11 +15621,12 @@ uiVibeDetails=function(id){
  $('#vibeBundleSave').onclick=async()=>{
   const name=$('#vibeBundleName').value.trim(),fields=$$('[data-vibe-bundle-strength]'),strengths=fields.map(el=>Number(el.value));
   if(!name||fields.some(el=>!el.value.trim())||strengths.some(n=>!Number.isFinite(n)||n<0||n>1)){toast('请填写组合名字，强度须为0至1');return;}
-  const previous={name:group.name,members:group.bundleMembers,links:{...uiLinks}};
+  const previous={record:{...group},links:{...uiLinks}};
+  const classification=materialEditorClassification('vibe',group);if(classification)group.classification=classification;
   group.name=name;group.bundleMembers=group.bundleMembers.map((s,i)=>({...s,strength:strengths[i]}));const author=$('#vibeBundleAuthor').value;
   if(author)uiLinks['vibe:'+id]=author;else delete uiLinks['vibe:'+id];
   try{await collectionSaveVibeRecords(vibes);if(uiSaveLinks()===false)throw Error('作者关联未保存');closeModal();uiRefreshPage();uiQuickRefresh();toast('组合资料已保存；下次选用时使用新强度');}
-  catch(e){group.name=previous.name;group.bundleMembers=previous.members;uiLinks=previous.links;await collectionSaveVibeRecords(vibes).catch(()=>{});toast('组合未保存：'+esc(e.message));}
+  catch(e){for(const key of Object.keys(group))delete group[key];Object.assign(group,previous.record);uiLinks=previous.links;await collectionSaveVibeRecords(vibes).catch(()=>{});toast('组合未保存：'+esc(e.message));}
  };
  $('#vibeBundleExport').onclick=()=>exportVibe(id).catch(e=>toast('未导出：'+esc(e.message)));
  $('#vibeBundleDelete').onclick=()=>delVibe(id).catch(e=>toast('未移除：'+esc(e.message)));
@@ -18064,7 +19299,7 @@ function workshopStartup(status){
  panel.dataset.state=status;
  panel.hidden=status==='ready';
  if(status==='failed'){
-  panel.querySelector('span').textContent='工作台未能打开，原资料仍保留。';
+  panel.title=panel.querySelector('span').textContent='工作台未能打开，原资料仍保留。';
   panel.querySelector('button').hidden=false;
  }
 }
@@ -18127,14 +19362,24 @@ function draftCareRecord(){const c=draftCare.current;if(!c||!$('#modal')?.classL
  return record;
 }
 function draftCareFlush(){clearTimeout(draftCare.timer);draftCare.timer=0;if(artDraft?.kind==='prompt')uiPromptDraftSync();const c=draftCare.current,record=draftCareRecord();if(!record||!c?.dirty)return draftCare.queue;
- const version=++c.version;c.dirty=false;draftCare.saving++;draftCareStatus('正在保留草稿…');draftCare.queue=draftCare.queue.catch(()=>{}).then(()=>DB.put('assets',record)).then(()=>{if(draftCare.current===c&&c.version===version)draftCareStatus('草稿已保留，尚未更新素材');},()=>{if(c.version===version)c.dirty=true;if(draftCare.current===c)draftCareStatus('草稿未能保存，请保留当前编辑',true);}).finally(()=>{draftCare.saving--;});return draftCare.queue;
+ const version=++c.version;c.dirty=false;draftCare.saving++;draftCare.queue=draftCare.queue.catch(()=>{}).then(()=>DB.put('assets',record)).then(()=>{if(draftCare.current===c&&c.version===version)draftCareStatus('');},()=>{if(c.version===version)c.dirty=true;if(draftCare.current===c)draftCareStatus('草稿未能保存，请保留当前编辑',true);}).finally(()=>{draftCare.saving--;});return draftCare.queue;
 }
-function draftCareSchedule(){const c=draftCare.current;if(!c)return;c.dirty=true;clearTimeout(draftCare.timer);draftCareStatus('草稿待保存…');draftCare.timer=setTimeout(draftCareFlush,350);}
-function draftCareStatus(text,error=false){const e=$('#draftCareStatus');if(e){e.textContent=text;e.classList.toggle('bad',error);}}
+function draftCareSchedule(){const c=draftCare.current;if(!c)return;c.dirty=true;clearTimeout(draftCare.timer);draftCare.timer=setTimeout(draftCareFlush,350);}
+function draftCareStatus(text,error=false){
+ const status=$('#draftCareStatus');
+ if(!status)return;
+ status.textContent=text;
+ status.classList.toggle('bad',error);
+ status.parentElement.hidden=!text&&status.parentElement.querySelector('button').hidden;
+}
 function draftCareMount(kind,sourceId,promptKey=null){
  if(!$('#modal')?.classList.contains('open'))return;const c={kind,sourceId:sourceId||null,promptKey,base:draftCareFingerprint(kind,sourceId),dirty:false,version:0};draftCare.current=c;
  const marker=(kind==='prompt'?$('#uiPromptText')?.closest('.m-body'):$('#artEd'))||$('#uiAuthorName')?.closest('.m-body');if(!marker)return;marker.dataset.careEditor='true';
- const bar=document.createElement('div');bar.className='atelier-draft-bar';bar.innerHTML='<span id="draftCareStatus" role="status">草稿与素材分别保存</span><button type="button" class="mini" data-draft-recover hidden>继续上次草稿</button>';marker.prepend(bar);
+ const footer=$('#mBox .m-foot');
+ if(!footer)return;
+ const bar=document.createElement('div');bar.className='atelier-draft-bar';bar.hidden=true;
+ bar.innerHTML='<span id="draftCareStatus" role="status"></span><button type="button" class="gbtn sm" data-draft-recover hidden>继续上次草稿</button>';
+ footer.prepend(bar);
  const key='atelier-draft:'+kind+':'+(sourceId||'new');const cancel=$('#aeNo');if(cancel)cancel.addEventListener('click',draftCareFlush,{capture:true});
  DB.get('assets',key).then(saved=>{if(!saved||draftCare.current!==c||!bar.isConnected)return;const button=bar.querySelector('button');button.hidden=false;button.onclick=async()=>{
   if(draftCare.current!==c)return;const conflict=saved.base!==draftCareFingerprint(kind,sourceId);
@@ -18157,6 +19402,180 @@ function draftCareOpenSaved(saved){
 function draftCareInstall(){
  $('#mBox').addEventListener('input',e=>{if(e.target.closest('[data-care-editor]'))draftCareSchedule();});$('#mBox').addEventListener('change',e=>{if(e.target.closest('[data-care-editor]'))draftCareSchedule();});
  addEventListener('pagehide',draftCareFlush);addEventListener('beforeunload',e=>{if(draftCare.timer||draftCare.saving){draftCareFlush();e.preventDefault();e.returnValue='';}});
+}
+
+/* Shared layout for the existing material editors. Keep the original fields and event handlers. */
+function materialEditorSection(label, field, id) {
+ const section = document.createElement('div');
+ section.className = 'material-editor-field';
+ if (label) {
+  const heading = document.createElement('label');
+  heading.htmlFor = id;
+  heading.textContent = label;
+  section.append(heading);
+ }
+ if (field) section.append(field);
+ return section;
+}
+function materialEditorTags(kind, record) {
+ const block = document.createElement('label');
+ block.className = 'material-editor-field';
+ block.innerHTML = '<span>标签</span><input class="field" id="materialEditTags" data-material-editor-tags placeholder="用逗号分开">';
+ block.querySelector('input').value = record ? MT.tagsOf(kind, record).join('，') : '';
+ return block;
+}
+function materialEditorClassification(kind, record) {
+ const input = $('#materialEditTags');
+ return input ? MT.withTags(kind, record || {}, MT.parse(input.value)) : record?.classification;
+}
+function materialEditorGrid(body, kind, sections) {
+ const active = document.activeElement;
+ const box = body.closest('#mBox');
+ box.classList.add('material-editor-box');
+ box.dataset.materialEditorKind = kind;
+ const grid = document.createElement('div');
+ grid.className = 'material-editor-grid';
+ for (const [area, node] of Object.entries(sections)) {
+  if (!node) continue;
+  node.dataset.editorArea = area;
+  grid.append(node);
+ }
+ body.prepend(grid);
+ const add = grid.querySelector('#aeAdd');
+ if (add && !add.classList.contains('gbtn')) {
+  add.classList.add('gbtn', 'sm');
+  add.replaceChildren(add.querySelector('svg'), document.createTextNode('添加参考图'));
+ }
+ if (grid.contains(active) && !document.documentElement.hasAttribute('data-mobile-shell')) active.focus({preventScroll:true});
+ return grid;
+}
+function materialEditorPreview(gallery, picker, extra, options, separateActions = false) {
+ if (!gallery) return null;
+ const block = materialEditorSection();
+ const heading = document.createElement('div');
+ heading.className = 'material-editor-field-head';
+ heading.innerHTML = '<span>参考图</span>';
+ if (picker) heading.append(picker);
+ block.append(heading);
+ if (options) block.append(options);
+ block.append(gallery);
+ if (separateActions) {
+  const actions = document.createElement('div');
+  actions.className = 'material-editor-reference-actions';
+  const add = gallery.querySelector('#aeAdd');
+  if (add) {
+   add.classList.remove('ref-add');
+   actions.append(add);
+  }
+  block.append(actions);
+ }
+ if (extra) block.append(extra);
+ return block;
+}
+function materialEditorOpenArt(kind, record) {
+ const active = document.activeElement;
+ const body = $('#artEd'), role = kind === 'char';
+ if (!body || artDraft?.singleArtist) return;
+ const name = $(role ? '#reName' : '#aeName'), note = $(role ? '#reNote' : '#aeNote');
+ const text = $(role ? '#rePrompt' : '#aeTags'), neg = $(role ? '#reNeg' : '#aeNeg');
+ const nameRow = name.closest('.row');
+ const author = $('#uiEditorAuthor')?.closest('label');
+ const picker = $('#aeFrom');
+ const toolRow = (role ? $('#reAi') : $('#aeFix'))?.parentElement;
+ const negativeTools = [...neg.parentElement.children].slice([...body.children].indexOf(neg) + 1, [...body.children].indexOf(nameRow))
+  .filter(node => !node.matches('.cap-note, .hint'));
+ const textSection = materialEditorSection(role ? '角色提示词' : '画师串', text, text.id);
+ if (toolRow) {
+  const textTools = document.createElement('div');
+  textTools.className = 'material-editor-tools';
+  textTools.append(...toolRow.querySelectorAll('button, #reAiSay'));
+  textSection.append(textTools);
+ }
+ const negativeSection = materialEditorSection('负面提示词', neg, neg.id);
+ const negativeHead = document.createElement('div');
+ negativeHead.className = 'material-editor-field-head';
+ negativeHead.append(negativeSection.firstElementChild);
+ negativeSection.prepend(negativeHead);
+ negativeSection.append(...negativeTools);
+ const fixes = ['#aeFixBox', '#aeOrigBox'].map(id => $(id)).filter(Boolean);
+ for (const fix of fixes) textSection.append(fix);
+ const hair = $('#uiHairVariants');
+ const preview = materialEditorPreview($('#aeImgs'), picker, $('#aeFromBox'), $('#uiDraftOptions'), kind === 'art');
+ const tags = materialEditorTags(kind, record);
+ const nameSection = materialEditorSection('名称', name, name.id);
+ const noteSection = materialEditorSection('备注', note, note.id);
+ const authorSection = materialEditorSection();
+ if (author) authorSection.append(author);
+ const grid = materialEditorGrid(body, kind, {name:nameSection, author:authorSection, text:textSection, negative:negativeSection, tags, note:noteSection, preview, hair});
+ // The original editor's sections have been moved. Discard its old headings and spacer elements.
+ for (const child of [...body.children]) {
+  if (child !== grid) child.remove();
+ }
+ text.rows = role ? 4 : 3;
+ neg.rows = 2;
+ $('#aeOk').textContent = '保存';
+ $('#aeNo').textContent = '取消';
+ if ((active === text || active === name) && !document.documentElement.hasAttribute('data-mobile-shell')) active.focus({preventScroll:true});
+ $('#mBox .m-title').textContent = record ? (role ? '编辑角色' : '编辑画师串') : (role ? '新建角色' : '新建画师串');
+}
+function materialEditorOpenPrompt() {
+ const body = $('#uiPromptText')?.closest('.m-body');
+ if (!body) return;
+ const field = id => $(id)?.closest('label');
+ const gallery = $('#pcEditorGallery');
+ materialEditorGrid(body, 'prompt', {
+  name:field('#uiPromptName'), author:field('#uiPromptAuthor'), text:field('#uiPromptText'),
+  negative:field('#uiPromptNeg'), tags:field('#pcEditTags'), note:field('#uiPromptNote'),
+  preview:gallery, category:$('.pc-editor-fields', body), attachment:field('#uiPromptAttachSource')
+ });
+ $('#uiPromptText').rows = 4;
+ $('#uiPromptNeg').rows = 2;
+ $('#uiPromptSave').textContent = '保存';
+}
+function materialEditorOpenVibe(record) {
+ const field = id => $(id)?.closest('label');
+ const name = field('#uiVibeName') || field('#vibeBundleName');
+ if (!name) return;
+ const body = name.closest('.m-body'), gallery = $('.ui-gallery', body);
+ const empty = gallery?.querySelector('.ui-gallery-placeholder');
+ if (empty) {
+  empty.className = 'gbtn sm material-editor-add-preview';
+  empty.textContent = '添加参考图';
+ }
+ const notes = [...body.querySelectorAll(':scope > .ui-note')];
+ const detail = materialEditorSection();
+ detail.append(...notes);
+ materialEditorGrid(body, 'vibe', {
+  name, author:field('#uiVibeAuthor') || field('#vibeBundleAuthor'),
+  tags:materialEditorTags('vibe', record), preview:gallery, detail
+ });
+}
+function materialEditorOrigin() {
+ if (!['library', 'authors'].includes(uiState.page)) return null;
+ return {page:uiState.page, author:uiState.author, kind:uiState.kind, top:scrollY};
+}
+function materialEditorRestore(origin) {
+ if (!origin || origin.page !== uiState.page || origin.author !== uiState.author || origin.kind !== uiState.kind) return;
+ scrollTo({top:origin.top, behavior:'instant'});
+ requestAnimationFrame(() => scrollTo({top:origin.top, behavior:'instant'}));
+}
+function materialEditorOpenDirect(kind, record) {
+ const origin = materialEditorOrigin();
+ if (kind === 'prompt') uiEditPrompt(record.id);
+ else if (kind === 'art') openArtEdit(record.id);
+ else if (kind === 'char') openRoleEdit(record.id);
+ else {
+  uiVibeDetails(record.id);
+  materialEditorOpenVibe(record);
+ }
+ if (!origin || !$('#modal').classList.contains('open')) return;
+ if (artDraft && (kind === 'art' || kind === 'char')) artDraft.materialEditorOrigin = origin;
+ const previousClose = modalOnClose;
+ modalOnClose = () => {
+  previousClose?.();
+  materialEditorRestore(origin);
+ };
+ if ((kind === 'art' || kind === 'char') && $('#aeNo')) $('#aeNo').onclick = () => closeModal();
 }
 
 /*【代码地图】功能区：可靠使用与对比｜管：recycle-care.js｜详见 代码地图.md */
@@ -18910,6 +20329,6 @@ boot().catch(error=>{console.error(error);workshopStartup("failed");});
 })();
 
 </script>
-<script src="pwa-install.js?v=2df0aa654c330fc4bcaf" defer></script><script src="pwa-update.js?v=2df0aa654c330fc4bcaf" defer></script>
+<script src="pwa-install.js?v=6364b1fd1f951a59bc9c" defer></script><script src="pwa-update.js?v=6364b1fd1f951a59bc9c" defer></script>
 </body>
 </html>
